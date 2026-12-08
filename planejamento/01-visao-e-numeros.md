@@ -1,0 +1,25 @@
+# 1. Visão e números
+
+## Propósito
+
+Escrever a Bíblia inteira à mão, com cada membro batizado das duas igrejas copiando um trecho, e usar a jornada de 2027 para levar a congregação e quem acompanha pelas redes a ler e estudar a Bíblia junto.
+
+## Números
+
+| Item | Valor |
+|---|---|
+| Livros | 66 |
+| Capítulos | 1.189 |
+| Versículos | 31.102 |
+| Membros (preliminar) | 500 |
+| Blocos totais (com 10% de reserva) | 550 |
+| Média por bloco | 56,549 versículos |
+| Menor e maior bloco | 30 e 84 versículos |
+| Páginas manuscritas por pessoa | 7 a 9 |
+| Total de páginas | 3.500 a 4.500 |
+
+Com 400 membros a média sobe para cerca de 70,686 versículos por bloco, o que ainda cabe em duas sessões.
+
+## Edição
+
+Uma única edição para todos, provavelmente a Almeida Revista e Atualizada (ARA). A contagem do script usa a versificação padrão protestante, que coincide com a Almeida em quase tudo. Antes de imprimir as folhas, conferir livro por livro os poucos pontos de divergência (títulos de Salmos, 3 João 14–15, Malaquias 4).

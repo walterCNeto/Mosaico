@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaico 2027 — A Bíblia escrita à mão</title>
+<meta name="description" content="A Bíblia inteira escrita à mão pelos membros das Igrejas Adventistas do Brooklin e de Moema em 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--papel:#f7f3ea;--tinta:#1d1b18;--suave:#6b655b;--linha:#ddd5c4;--ouro:#9a7b3f;--vazio:#e8e1d2;--escrito:#c9b48a;--pronto:#1d1b18}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);font:16px/1.65 Inter,system-ui,sans-serif}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  main{max-width:960px;margin:0 auto;padding:0 24px}
+  header{padding:96px 0 64px;text-align:center;border-bottom:1px solid var(--linha)}
+  .selo{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ouro)}
+  h1{font:600 clamp(56px,11vw,112px)/1 "Cormorant Garamond",serif;margin:16px 0 8px}
+  .sub{font:italic 500 24px/1.4 "Cormorant Garamond",serif;color:var(--suave)}
+  section{padding:56px 0;border-bottom:1px solid var(--linha)}
+  h2{font:600 34px/1.2 "Cormorant Garamond",serif;margin-bottom:16px}
+  p{max-width:62ch;margin-bottom:12px}
+  .contador{display:flex;gap:40px;flex-wrap:wrap;margin:24px 0}
+  .num{font:600 48px/1 "Cormorant Garamond",serif}
+  .rot{font-size:13px;color:var(--suave)}
+  .barra{height:6px;background:var(--vazio);border-radius:3px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--ouro);width:0;transition:width 1s}
+  #mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin-top:20px}
+  #mapa span{aspect-ratio:1;background:var(--vazio);border-radius:2px;cursor:default}
+  #mapa span.escrito{background:var(--escrito)} #mapa span.pronto{background:var(--pronto)}
+  #mapa span.reserva{outline:1px dashed var(--ouro);outline-offset:-1px}
+  .leg{display:flex;gap:16px;font-size:13px;color:var(--suave);margin-top:12px;flex-wrap:wrap}
+  .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  #dica{min-height:24px;font-size:14px;color:var(--suave);margin-top:8px}
+  .semana{background:#fff;border:1px solid var(--linha);padding:28px;border-radius:4px;margin-top:16px}
+  .semana .trecho{font:600 30px/1.2 "Cormorant Garamond",serif}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+  td{padding:10px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+  td:first-child{width:180px;color:var(--suave)}
+  footer{padding:48px 0 80px;text-align:center;color:var(--suave);font-size:13px}
+  footer p{margin-left:auto;margin-right:auto}
+  .verso{font:italic 500 22px/1.5 "Cormorant Garamond",serif;max-width:50ch;margin:0 auto 16px;color:var(--tinta)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="selo">Igrejas Adventistas do Brooklin e de Moema</div>
+    <h1>Mosaico</h1>
+    <div class="sub">A Bíblia inteira, escrita à mão por cada membro, em 2027</div>
+  </header>
+
+  <section>
+    <h2>O projeto</h2>
+    <p>Cada membro batizado das nossas duas igrejas vai copiar à mão um trecho contínuo da Bíblia, de cerca de sessenta versículos. Juntos, os trechos formam o texto completo, de Gênesis a Apocalipse, com centenas de caligrafias diferentes.</p>
+    <p>Ao longo do ano a igreja também lê a Bíblia inteira, no mesmo ritmo em que ela está sendo escrita. Você pode ler com a gente de onde estiver.</p>
+    <div class="contador">
+      <div><div class="num" id="escritos">0</div><div class="rot">versículos escritos</div></div>
+      <div><div class="num" id="total">31.102</div><div class="rot">versículos na Bíblia</div></div>
+      <div><div class="num" id="pct">0,000%</div><div class="rot">concluído</div></div>
+    </div>
+    <div class="barra"><i id="barra"></i></div>
+  </section>
+
+  <section>
+    <h2>Leia com a gente</h2>
+    <p>Um trecho por semana, de janeiro ao Natal.</p>
+    <div class="semana">
+      <div class="rot" id="sem-rot">Semana</div>
+      <div class="trecho" id="sem-trecho">—</div>
+      <div class="rot" id="sem-datas"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O mapa do mosaico</h2>
+    <p>Cada quadrado é um trecho da Bíblia entregue a um membro. Eles se preenchem conforme as páginas ficam prontas.</p>
+    <div id="mapa"></div>
+    <div id="dica">Passe o cursor sobre um quadrado.</div>
+    <div class="leg">
+      <span><b style="background:var(--vazio)"></b>a escrever</span>
+      <span><b style="background:var(--escrito)"></b>escrito</span>
+      <span><b style="background:var(--pronto)"></b>revisado</span>
+      <span><b style="outline:1px dashed var(--ouro)"></b>reserva para novos batizados</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>A jornada</h2>
+    <table>
+      <tr><td>Janeiro e fevereiro</td><td>Preparação, cadastro e início da leitura</td></tr>
+      <tr><td>Março</td><td>Culto de lançamento e sorteio dos trechos</td></tr>
+      <tr><td>Abril a setembro</td><td>Sábados do Mosaico, sessões mensais de escrita nas duas igrejas</td></tr>
+      <tr><td>Outubro e novembro</td><td>Revisão, digitalização e encadernação</td></tr>
+      <tr><td>25 de dezembro</td><td>Culto de dedicação</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <!-- conferir o texto na edição escolhida (ARA) antes de publicar -->
+    <p class="verso">“Escreve, pois, as coisas que viste.”</p>
+    <p>Apocalipse 1:19 · Mosaico 2027</p>
+  </footer>
+</main>
+<script>
+const fmt = n => n.toLocaleString("pt-BR");
+const j = p => fetch(p).then(r => r.json());
+const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const dt = d => `${d.getDate()} ${meses[d.getMonth()]}`;
+
+j("data/progresso.json").then(p => {
+  const pct = p.escritos / p.total * 100;
+  document.getElementById("escritos").textContent = fmt(p.escritos);
+  document.getElementById("total").textContent = fmt(p.total);
+  document.getElementById("pct").textContent = pct.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3}) + "%";
+  setTimeout(() => document.getElementById("barra").style.width = pct + "%", 100);
+}).catch(() => {});
+
+j("data/plano.json").then(pl => {
+  const hoje = new Date();
+  let s = pl.findLast(x => new Date(x.d + "T00:00") <= hoje) || pl[0];
+  const ini = new Date(s.d + "T00:00"), fim = new Date(ini); fim.setDate(fim.getDate() + 6);
+  const cap = r => r.replace(/:\d+$/, "");
+  document.getElementById("sem-rot").textContent = `Semana ${s.s} de ${pl.length}`;
+  document.getElementById("sem-trecho").textContent = `${cap(s.de)} a ${cap(s.ate)}`;
+  document.getElementById("sem-datas").textContent = `${dt(ini)} a ${dt(fim)}`;
+}).catch(() => {});
+
+j("data/blocos.json").then(bs => {
+  const m = document.getElementById("mapa"), dica = document.getElementById("dica");
+  const prontos = new Set(["revisado","digitalizado","encadernado"]);
+  bs.forEach(b => {
+    const e = document.createElement("span");
+    if (prontos.has(b.s)) e.className = "pronto"; else if (b.s === "escrito") e.className = "escrito";
+    if (b.t === "reserva") e.classList.add("reserva");
+    e.onmouseenter = () => dica.textContent = `Bloco ${b.b} · ${b.i} a ${b.f} · ${b.n} versículos · ${b.v}`;
+    m.appendChild(e);
+  });
+}).catch(() => {});
+</script>
+</body>
+</html>

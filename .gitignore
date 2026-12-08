@@ -1,0 +1,7 @@
+# fotos e vídeos ficam no Drive, não no git
+midia/
+*.mp4
+*.mov
+*.heic
+*.raw
+__pycache__/

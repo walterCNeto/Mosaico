@@ -1,0 +1,551 @@
+﻿bloco;codigo;volume;inicio;fim;versiculos;tipo;membro;igreja;status
+1;GEN-001-001;I Pentateuco;Gênesis 1:1;Gênesis 2:25;56;membro;;;a atribuir
+2;GEN-003-001;I Pentateuco;Gênesis 3:1;Gênesis 4:26;50;membro;;;a atribuir
+3;GEN-005-001;I Pentateuco;Gênesis 5:1;Gênesis 6:22;54;membro;;;a atribuir
+4;GEN-007-001;I Pentateuco;Gênesis 7:1;Gênesis 9:29;75;membro;;;a atribuir
+5;GEN-010-001;I Pentateuco;Gênesis 10:1;Gênesis 11:16;48;membro;;;a atribuir
+6;GEN-011-017;I Pentateuco;Gênesis 11:17;Gênesis 13:18;54;membro;;;a atribuir
+7;GEN-014-001;I Pentateuco;Gênesis 14:1;Gênesis 16:16;61;reserva;;;a atribuir
+8;GEN-017-001;I Pentateuco;Gênesis 17:1;Gênesis 18:33;60;membro;;;a atribuir
+9;GEN-019-001;I Pentateuco;Gênesis 19:1;Gênesis 20:18;56;membro;;;a atribuir
+10;GEN-021-001;I Pentateuco;Gênesis 21:1;Gênesis 22:24;58;membro;;;a atribuir
+11;GEN-023-001;I Pentateuco;Gênesis 23:1;Gênesis 24:30;50;membro;;;a atribuir
+12;GEN-024-031;I Pentateuco;Gênesis 24:31;Gênesis 25:34;71;membro;;;a atribuir
+13;GEN-026-001;I Pentateuco;Gênesis 26:1;Gênesis 26:35;35;membro;;;a atribuir
+14;GEN-027-001;I Pentateuco;Gênesis 27:1;Gênesis 28:22;68;membro;;;a atribuir
+15;GEN-029-001;I Pentateuco;Gênesis 29:1;Gênesis 30:17;52;membro;;;a atribuir
+16;GEN-030-018;I Pentateuco;Gênesis 30:18;Gênesis 31:31;57;membro;;;a atribuir
+17;GEN-031-032;I Pentateuco;Gênesis 31:32;Gênesis 32:32;56;reserva;;;a atribuir
+18;GEN-033-001;I Pentateuco;Gênesis 33:1;Gênesis 34:31;51;membro;;;a atribuir
+19;GEN-035-001;I Pentateuco;Gênesis 35:1;Gênesis 36:43;72;membro;;;a atribuir
+20;GEN-037-001;I Pentateuco;Gênesis 37:1;Gênesis 37:36;36;membro;;;a atribuir
+21;GEN-038-001;I Pentateuco;Gênesis 38:1;Gênesis 40:23;76;membro;;;a atribuir
+22;GEN-041-001;I Pentateuco;Gênesis 41:1;Gênesis 41:57;57;membro;;;a atribuir
+23;GEN-042-001;I Pentateuco;Gênesis 42:1;Gênesis 42:38;38;membro;;;a atribuir
+24;GEN-043-001;I Pentateuco;Gênesis 43:1;Gênesis 44:34;68;membro;;;a atribuir
+25;GEN-045-001;I Pentateuco;Gênesis 45:1;Gênesis 46:34;62;membro;;;a atribuir
+26;GEN-047-001;I Pentateuco;Gênesis 47:1;Gênesis 48:22;53;membro;;;a atribuir
+27;GEN-049-001;I Pentateuco;Gênesis 49:1;Gênesis 50:26;59;membro;;;a atribuir
+28;EXO-001-001;I Pentateuco;Êxodo 1:1;Êxodo 2:25;47;membro;;;a atribuir
+29;EXO-003-001;I Pentateuco;Êxodo 3:1;Êxodo 4:31;53;reserva;;;a atribuir
+30;EXO-005-001;I Pentateuco;Êxodo 5:1;Êxodo 6:30;53;membro;;;a atribuir
+31;EXO-007-001;I Pentateuco;Êxodo 7:1;Êxodo 8:32;57;membro;;;a atribuir
+32;EXO-009-001;I Pentateuco;Êxodo 9:1;Êxodo 10:29;64;membro;;;a atribuir
+33;EXO-011-001;I Pentateuco;Êxodo 11:1;Êxodo 12:51;61;membro;;;a atribuir
+34;EXO-013-001;I Pentateuco;Êxodo 13:1;Êxodo 14:31;53;membro;;;a atribuir
+35;EXO-015-001;I Pentateuco;Êxodo 15:1;Êxodo 16:36;63;membro;;;a atribuir
+36;EXO-017-001;I Pentateuco;Êxodo 17:1;Êxodo 18:27;43;membro;;;a atribuir
+37;EXO-019-001;I Pentateuco;Êxodo 19:1;Êxodo 20:26;51;membro;;;a atribuir
+38;EXO-021-001;I Pentateuco;Êxodo 21:1;Êxodo 22:31;67;membro;;;a atribuir
+39;EXO-023-001;I Pentateuco;Êxodo 23:1;Êxodo 24:18;51;reserva;;;a atribuir
+40;EXO-025-001;I Pentateuco;Êxodo 25:1;Êxodo 26:37;77;membro;;;a atribuir
+41;EXO-027-001;I Pentateuco;Êxodo 27:1;Êxodo 28:25;46;membro;;;a atribuir
+42;EXO-028-026;I Pentateuco;Êxodo 28:26;Êxodo 29:46;64;membro;;;a atribuir
+43;EXO-030-001;I Pentateuco;Êxodo 30:1;Êxodo 31:18;56;membro;;;a atribuir
+44;EXO-032-001;I Pentateuco;Êxodo 32:1;Êxodo 33:23;58;membro;;;a atribuir
+45;EXO-034-001;I Pentateuco;Êxodo 34:1;Êxodo 34:35;35;membro;;;a atribuir
+46;EXO-035-001;I Pentateuco;Êxodo 35:1;Êxodo 36:38;73;membro;;;a atribuir
+47;EXO-037-001;I Pentateuco;Êxodo 37:1;Êxodo 38:31;60;membro;;;a atribuir
+48;EXO-039-001;I Pentateuco;Êxodo 39:1;Êxodo 39:43;43;membro;;;a atribuir
+49;EXO-040-001;I Pentateuco;Êxodo 40:1;Levítico 1:17;55;membro;;;a atribuir
+50;LEV-002-001;I Pentateuco;Levítico 2:1;Levítico 4:35;68;membro;;;a atribuir
+51;LEV-005-001;I Pentateuco;Levítico 5:1;Levítico 6:30;49;reserva;;;a atribuir
+52;LEV-007-001;I Pentateuco;Levítico 7:1;Levítico 8:36;74;membro;;;a atribuir
+53;LEV-009-001;I Pentateuco;Levítico 9:1;Levítico 10:20;44;membro;;;a atribuir
+54;LEV-011-001;I Pentateuco;Levítico 11:1;Levítico 12:8;55;membro;;;a atribuir
+55;LEV-013-001;I Pentateuco;Levítico 13:1;Levítico 13:59;59;membro;;;a atribuir
+56;LEV-014-001;I Pentateuco;Levítico 14:1;Levítico 14:57;57;membro;;;a atribuir
+57;LEV-015-001;I Pentateuco;Levítico 15:1;Levítico 16:34;67;membro;;;a atribuir
+58;LEV-017-001;I Pentateuco;Levítico 17:1;Levítico 18:30;46;membro;;;a atribuir
+59;LEV-019-001;I Pentateuco;Levítico 19:1;Levítico 20:27;64;membro;;;a atribuir
+60;LEV-021-001;I Pentateuco;Levítico 21:1;Levítico 22:33;57;membro;;;a atribuir
+61;LEV-023-001;I Pentateuco;Levítico 23:1;Levítico 23:44;44;reserva;;;a atribuir
+62;LEV-024-001;I Pentateuco;Levítico 24:1;Levítico 25:36;59;membro;;;a atribuir
+63;LEV-025-037;I Pentateuco;Levítico 25:37;Levítico 26:46;65;membro;;;a atribuir
+64;LEV-027-001;I Pentateuco;Levítico 27:1;Levítico 27:34;34;membro;;;a atribuir
+65;NUM-001-001;I Pentateuco;Números 1:1;Números 2:17;71;membro;;;a atribuir
+66;NUM-002-018;I Pentateuco;Números 2:18;Números 3:51;68;membro;;;a atribuir
+67;NUM-004-001;I Pentateuco;Números 4:1;Números 4:49;49;membro;;;a atribuir
+68;NUM-005-001;I Pentateuco;Números 5:1;Números 6:27;58;membro;;;a atribuir
+69;NUM-007-001;I Pentateuco;Números 7:1;Números 7:51;51;membro;;;a atribuir
+70;NUM-007-052;I Pentateuco;Números 7:52;Números 8:26;64;membro;;;a atribuir
+71;NUM-009-001;I Pentateuco;Números 9:1;Números 10:36;59;membro;;;a atribuir
+72;NUM-011-001;I Pentateuco;Números 11:1;Números 12:16;51;membro;;;a atribuir
+73;NUM-013-001;I Pentateuco;Números 13:1;Números 14:19;52;reserva;;;a atribuir
+74;NUM-014-020;I Pentateuco;Números 14:20;Números 15:41;67;membro;;;a atribuir
+75;NUM-016-001;I Pentateuco;Números 16:1;Números 16:50;50;membro;;;a atribuir
+76;NUM-017-001;I Pentateuco;Números 17:1;Números 18:32;45;membro;;;a atribuir
+77;NUM-019-001;I Pentateuco;Números 19:1;Números 20:29;51;membro;;;a atribuir
+78;NUM-021-001;I Pentateuco;Números 21:1;Números 22:41;76;membro;;;a atribuir
+79;NUM-023-001;I Pentateuco;Números 23:1;Números 24:25;55;membro;;;a atribuir
+80;NUM-025-001;I Pentateuco;Números 25:1;Números 26:34;52;membro;;;a atribuir
+81;NUM-026-035;I Pentateuco;Números 26:35;Números 27:23;54;membro;;;a atribuir
+82;NUM-028-001;I Pentateuco;Números 28:1;Números 29:40;71;membro;;;a atribuir
+83;NUM-030-001;I Pentateuco;Números 30:1;Números 31:29;45;reserva;;;a atribuir
+84;NUM-031-030;I Pentateuco;Números 31:30;Números 32:42;67;membro;;;a atribuir
+85;NUM-033-001;I Pentateuco;Números 33:1;Números 33:56;56;membro;;;a atribuir
+86;NUM-034-001;I Pentateuco;Números 34:1;Números 35:17;46;membro;;;a atribuir
+87;NUM-035-018;I Pentateuco;Números 35:18;Deuteronômio 1:27;57;membro;;;a atribuir
+88;DEU-001-028;I Pentateuco;Deuteronômio 1:28;Deuteronômio 2:37;56;membro;;;a atribuir
+89;DEU-003-001;I Pentateuco;Deuteronômio 3:1;Deuteronômio 4:28;57;membro;;;a atribuir
+90;DEU-004-029;I Pentateuco;Deuteronômio 4:29;Deuteronômio 5:33;54;membro;;;a atribuir
+91;DEU-006-001;I Pentateuco;Deuteronômio 6:1;Deuteronômio 7:26;51;membro;;;a atribuir
+92;DEU-008-001;I Pentateuco;Deuteronômio 8:1;Deuteronômio 10:22;71;membro;;;a atribuir
+93;DEU-011-001;I Pentateuco;Deuteronômio 11:1;Deuteronômio 12:32;64;membro;;;a atribuir
+94;DEU-013-001;I Pentateuco;Deuteronômio 13:1;Deuteronômio 14:29;47;membro;;;a atribuir
+95;DEU-015-001;I Pentateuco;Deuteronômio 15:1;Deuteronômio 16:22;45;reserva;;;a atribuir
+96;DEU-017-001;I Pentateuco;Deuteronômio 17:1;Deuteronômio 19:21;63;membro;;;a atribuir
+97;DEU-020-001;I Pentateuco;Deuteronômio 20:1;Deuteronômio 21:23;43;membro;;;a atribuir
+98;DEU-022-001;I Pentateuco;Deuteronômio 22:1;Deuteronômio 24:22;77;membro;;;a atribuir
+99;DEU-025-001;I Pentateuco;Deuteronômio 25:1;Deuteronômio 26:19;38;membro;;;a atribuir
+100;DEU-027-001;I Pentateuco;Deuteronômio 27:1;Deuteronômio 28:43;69;membro;;;a atribuir
+101;DEU-028-044;I Pentateuco;Deuteronômio 28:44;Deuteronômio 29:29;54;membro;;;a atribuir
+102;DEU-030-001;I Pentateuco;Deuteronômio 30:1;Deuteronômio 31:30;50;membro;;;a atribuir
+103;DEU-032-001;I Pentateuco;Deuteronômio 32:1;Deuteronômio 32:52;52;membro;;;a atribuir
+104;DEU-033-001;I Pentateuco;Deuteronômio 33:1;Josué 1:18;59;membro;;;a atribuir
+105;JOS-002-001;II Históricos A;Josué 2:1;Josué 4:24;65;reserva;;;a atribuir
+106;JOS-005-001;II Históricos A;Josué 5:1;Josué 7:26;68;membro;;;a atribuir
+107;JOS-008-001;II Históricos A;Josué 8:1;Josué 8:35;35;membro;;;a atribuir
+108;JOS-009-001;II Históricos A;Josué 9:1;Josué 10:43;70;membro;;;a atribuir
+109;JOS-011-001;II Históricos A;Josué 11:1;Josué 12:24;47;membro;;;a atribuir
+110;JOS-013-001;II Históricos A;Josué 13:1;Josué 15:17;65;membro;;;a atribuir
+111;JOS-015-018;II Históricos A;Josué 15:18;Josué 16:10;56;membro;;;a atribuir
+112;JOS-017-001;II Históricos A;Josué 17:1;Josué 18:28;46;membro;;;a atribuir
+113;JOS-019-001;II Históricos A;Josué 19:1;Josué 20:9;60;membro;;;a atribuir
+114;JOS-021-001;II Históricos A;Josué 21:1;Josué 22:34;79;membro;;;a atribuir
+115;JOS-023-001;II Históricos A;Josué 23:1;Josué 24:33;49;membro;;;a atribuir
+116;JUI-001-001;II Históricos A;Juízes 1:1;Juízes 2:23;59;membro;;;a atribuir
+117;JUI-003-001;II Históricos A;Juízes 3:1;Juízes 4:24;55;reserva;;;a atribuir
+118;JUI-005-001;II Históricos A;Juízes 5:1;Juízes 6:18;49;membro;;;a atribuir
+119;JUI-006-019;II Históricos A;Juízes 6:19;Juízes 7:25;47;membro;;;a atribuir
+120;JUI-008-001;II Históricos A;Juízes 8:1;Juízes 9:31;66;membro;;;a atribuir
+121;JUI-009-032;II Históricos A;Juízes 9:32;Juízes 10:18;44;membro;;;a atribuir
+122;JUI-011-001;II Históricos A;Juízes 11:1;Juízes 13:25;80;membro;;;a atribuir
+123;JUI-014-001;II Históricos A;Juízes 14:1;Juízes 15:20;40;membro;;;a atribuir
+124;JUI-016-001;II Históricos A;Juízes 16:1;Juízes 18:31;75;membro;;;a atribuir
+125;JUI-019-001;II Históricos A;Juízes 19:1;Juízes 19:30;30;membro;;;a atribuir
+126;JUI-020-001;II Históricos A;Juízes 20:1;Juízes 21:25;73;membro;;;a atribuir
+127;RUT-001-001;II Históricos A;Rute 1:1;Rute 2:23;45;reserva;;;a atribuir
+128;RUT-003-001;II Históricos A;Rute 3:1;1 Samuel 1:28;68;membro;;;a atribuir
+129;1SA-002-001;II Históricos A;1 Samuel 2:1;1 Samuel 3:21;57;membro;;;a atribuir
+130;1SA-004-001;II Históricos A;1 Samuel 4:1;1 Samuel 6:21;55;membro;;;a atribuir
+131;1SA-007-001;II Históricos A;1 Samuel 7:1;1 Samuel 9:27;66;membro;;;a atribuir
+132;1SA-010-001;II Históricos A;1 Samuel 10:1;1 Samuel 11:15;42;membro;;;a atribuir
+133;1SA-012-001;II Históricos A;1 Samuel 12:1;1 Samuel 13:23;48;membro;;;a atribuir
+134;1SA-014-001;II Históricos A;1 Samuel 14:1;1 Samuel 15:17;69;membro;;;a atribuir
+135;1SA-015-018;II Históricos A;1 Samuel 15:18;1 Samuel 16:23;41;membro;;;a atribuir
+136;1SA-017-001;II Históricos A;1 Samuel 17:1;1 Samuel 17:58;58;membro;;;a atribuir
+137;1SA-018-001;II Históricos A;1 Samuel 18:1;1 Samuel 20:16;70;membro;;;a atribuir
+138;1SA-020-017;II Históricos A;1 Samuel 20:17;1 Samuel 22:23;64;membro;;;a atribuir
+139;1SA-023-001;II Históricos A;1 Samuel 23:1;1 Samuel 24:22;51;reserva;;;a atribuir
+140;1SA-025-001;II Históricos A;1 Samuel 25:1;1 Samuel 25:44;44;membro;;;a atribuir
+141;1SA-026-001;II Históricos A;1 Samuel 26:1;1 Samuel 28:25;62;membro;;;a atribuir
+142;1SA-029-001;II Históricos A;1 Samuel 29:1;1 Samuel 31:13;55;membro;;;a atribuir
+143;2SA-001-001;II Históricos A;2 Samuel 1:1;2 Samuel 2:32;59;membro;;;a atribuir
+144;2SA-003-001;II Históricos A;2 Samuel 3:1;2 Samuel 4:12;51;membro;;;a atribuir
+145;2SA-005-001;II Históricos A;2 Samuel 5:1;2 Samuel 7:29;77;membro;;;a atribuir
+146;2SA-008-001;II Históricos A;2 Samuel 8:1;2 Samuel 10:19;50;membro;;;a atribuir
+147;2SA-011-001;II Históricos A;2 Samuel 11:1;2 Samuel 12:31;58;membro;;;a atribuir
+148;2SA-013-001;II Históricos A;2 Samuel 13:1;2 Samuel 13:39;39;membro;;;a atribuir
+149;2SA-014-001;II Históricos A;2 Samuel 14:1;2 Samuel 15:37;70;reserva;;;a atribuir
+150;2SA-016-001;II Históricos A;2 Samuel 16:1;2 Samuel 17:29;52;membro;;;a atribuir
+151;2SA-018-001;II Históricos A;2 Samuel 18:1;2 Samuel 19:27;60;membro;;;a atribuir
+152;2SA-019-028;II Históricos A;2 Samuel 19:28;2 Samuel 21:22;64;membro;;;a atribuir
+153;2SA-022-001;II Históricos A;2 Samuel 22:1;2 Samuel 22:51;51;membro;;;a atribuir
+154;2SA-023-001;II Históricos A;2 Samuel 23:1;2 Samuel 24:25;64;membro;;;a atribuir
+155;1RE-001-001;III Históricos B;1 Reis 1:1;1 Reis 1:53;53;membro;;;a atribuir
+156;1RE-002-001;III Históricos B;1 Reis 2:1;1 Reis 2:46;46;membro;;;a atribuir
+157;1RE-003-001;III Históricos B;1 Reis 3:1;1 Reis 4:34;62;membro;;;a atribuir
+158;1RE-005-001;III Históricos B;1 Reis 5:1;1 Reis 6:38;56;membro;;;a atribuir
+159;1RE-007-001;III Históricos B;1 Reis 7:1;1 Reis 7:51;51;membro;;;a atribuir
+160;1RE-008-001;III Históricos B;1 Reis 8:1;1 Reis 8:66;66;membro;;;a atribuir
+161;1RE-009-001;III Históricos B;1 Reis 9:1;1 Reis 10:29;57;reserva;;;a atribuir
+162;1RE-011-001;III Históricos B;1 Reis 11:1;1 Reis 11:43;43;membro;;;a atribuir
+163;1RE-012-001;III Históricos B;1 Reis 12:1;1 Reis 13:34;67;membro;;;a atribuir
+164;1RE-014-001;III Históricos B;1 Reis 14:1;1 Reis 15:34;65;membro;;;a atribuir
+165;1RE-016-001;III Históricos B;1 Reis 16:1;1 Reis 17:24;58;membro;;;a atribuir
+166;1RE-018-001;III Históricos B;1 Reis 18:1;1 Reis 18:46;46;membro;;;a atribuir
+167;1RE-019-001;III Históricos B;1 Reis 19:1;1 Reis 20:43;64;membro;;;a atribuir
+168;1RE-021-001;III Históricos B;1 Reis 21:1;1 Reis 22:19;48;membro;;;a atribuir
+169;1RE-022-020;III Históricos B;1 Reis 22:20;2 Reis 1:18;52;membro;;;a atribuir
+170;2RE-002-001;III Históricos B;2 Reis 2:1;2 Reis 3:27;52;membro;;;a atribuir
+171;2RE-004-001;III Históricos B;2 Reis 4:1;2 Reis 5:27;71;reserva;;;a atribuir
+172;2RE-006-001;III Históricos B;2 Reis 6:1;2 Reis 7:20;53;membro;;;a atribuir
+173;2RE-008-001;III Históricos B;2 Reis 8:1;2 Reis 9:37;66;membro;;;a atribuir
+174;2RE-010-001;III Históricos B;2 Reis 10:1;2 Reis 10:36;36;membro;;;a atribuir
+175;2RE-011-001;III Históricos B;2 Reis 11:1;2 Reis 13:25;67;membro;;;a atribuir
+176;2RE-014-001;III Históricos B;2 Reis 14:1;2 Reis 15:38;67;membro;;;a atribuir
+177;2RE-016-001;III Históricos B;2 Reis 16:1;2 Reis 17:25;45;membro;;;a atribuir
+178;2RE-017-026;III Históricos B;2 Reis 17:26;2 Reis 18:37;53;membro;;;a atribuir
+179;2RE-019-001;III Históricos B;2 Reis 19:1;2 Reis 20:21;58;membro;;;a atribuir
+180;2RE-021-001;III Históricos B;2 Reis 21:1;2 Reis 22:20;46;membro;;;a atribuir
+181;2RE-023-001;III Históricos B;2 Reis 23:1;2 Reis 24:20;57;membro;;;a atribuir
+182;2RE-025-001;III Históricos B;2 Reis 25:1;1 Crônicas 1:54;84;membro;;;a atribuir
+183;1CR-002-001;III Históricos B;1 Crônicas 2:1;1 Crônicas 2:55;55;reserva;;;a atribuir
+184;1CR-003-001;III Históricos B;1 Crônicas 3:1;1 Crônicas 4:19;43;membro;;;a atribuir
+185;1CR-004-020;III Históricos B;1 Crônicas 4:20;1 Crônicas 5:26;50;membro;;;a atribuir
+186;1CR-006-001;III Históricos B;1 Crônicas 6:1;1 Crônicas 6:63;63;membro;;;a atribuir
+187;1CR-006-064;III Históricos B;1 Crônicas 6:64;1 Crônicas 7:40;58;membro;;;a atribuir
+188;1CR-008-001;III Históricos B;1 Crônicas 8:1;1 Crônicas 8:40;40;membro;;;a atribuir
+189;1CR-009-001;III Históricos B;1 Crônicas 9:1;1 Crônicas 10:14;58;membro;;;a atribuir
+190;1CR-011-001;III Históricos B;1 Crônicas 11:1;1 Crônicas 12:23;70;membro;;;a atribuir
+191;1CR-012-024;III Históricos B;1 Crônicas 12:24;1 Crônicas 14:17;48;membro;;;a atribuir
+192;1CR-015-001;III Históricos B;1 Crônicas 15:1;1 Crônicas 16:43;72;membro;;;a atribuir
+193;1CR-017-001;III Históricos B;1 Crônicas 17:1;1 Crônicas 18:17;44;reserva;;;a atribuir
+194;1CR-019-001;III Históricos B;1 Crônicas 19:1;1 Crônicas 21:30;57;membro;;;a atribuir
+195;1CR-022-001;III Históricos B;1 Crônicas 22:1;1 Crônicas 23:32;51;membro;;;a atribuir
+196;1CR-024-001;III Históricos B;1 Crônicas 24:1;1 Crônicas 25:31;62;membro;;;a atribuir
+197;1CR-026-001;III Históricos B;1 Crônicas 26:1;1 Crônicas 27:34;66;membro;;;a atribuir
+198;1CR-028-001;III Históricos B;1 Crônicas 28:1;1 Crônicas 29:30;51;membro;;;a atribuir
+199;2CR-001-001;III Históricos B;2 Crônicas 1:1;2 Crônicas 3:17;52;membro;;;a atribuir
+200;2CR-004-001;III Históricos B;2 Crônicas 4:1;2 Crônicas 6:42;78;membro;;;a atribuir
+201;2CR-007-001;III Históricos B;2 Crônicas 7:1;2 Crônicas 8:18;40;membro;;;a atribuir
+202;2CR-009-001;III Históricos B;2 Crônicas 9:1;2 Crônicas 10:19;50;membro;;;a atribuir
+203;2CR-011-001;III Históricos B;2 Crônicas 11:1;2 Crônicas 13:22;61;membro;;;a atribuir
+204;2CR-014-001;III Históricos B;2 Crônicas 14:1;2 Crônicas 17:19;67;membro;;;a atribuir
+205;2CR-018-001;III Históricos B;2 Crônicas 18:1;2 Crônicas 19:11;45;reserva;;;a atribuir
+206;2CR-020-001;III Históricos B;2 Crônicas 20:1;2 Crônicas 21:20;57;membro;;;a atribuir
+207;2CR-022-001;III Históricos B;2 Crônicas 22:1;2 Crônicas 24:27;60;membro;;;a atribuir
+208;2CR-025-001;III Históricos B;2 Crônicas 25:1;2 Crônicas 27:9;60;membro;;;a atribuir
+209;2CR-028-001;III Históricos B;2 Crônicas 28:1;2 Crônicas 29:36;63;membro;;;a atribuir
+210;2CR-030-001;III Históricos B;2 Crônicas 30:1;2 Crônicas 31:21;48;membro;;;a atribuir
+211;2CR-032-001;III Históricos B;2 Crônicas 32:1;2 Crônicas 33:25;58;membro;;;a atribuir
+212;2CR-034-001;III Históricos B;2 Crônicas 34:1;2 Crônicas 35:27;60;membro;;;a atribuir
+213;2CR-036-001;III Históricos B;2 Crônicas 36:1;Esdras 2:17;51;membro;;;a atribuir
+214;ESD-002-018;III Históricos B;Esdras 2:18;Esdras 2:70;53;membro;;;a atribuir
+215;ESD-003-001;III Históricos B;Esdras 3:1;Esdras 5:17;54;reserva;;;a atribuir
+216;ESD-006-001;III Históricos B;Esdras 6:1;Esdras 7:28;50;membro;;;a atribuir
+217;ESD-008-001;III Históricos B;Esdras 8:1;Esdras 10:18;69;membro;;;a atribuir
+218;ESD-010-019;III Históricos B;Esdras 10:19;Neemias 2:20;57;membro;;;a atribuir
+219;NEE-003-001;III Históricos B;Neemias 3:1;Neemias 4:23;55;membro;;;a atribuir
+220;NEE-005-001;III Históricos B;Neemias 5:1;Neemias 7:20;58;membro;;;a atribuir
+221;NEE-007-021;III Históricos B;Neemias 7:21;Neemias 7:73;53;membro;;;a atribuir
+222;NEE-008-001;III Históricos B;Neemias 8:1;Neemias 9:38;56;membro;;;a atribuir
+223;NEE-010-001;III Históricos B;Neemias 10:1;Neemias 11:36;75;membro;;;a atribuir
+224;NEE-012-001;III Históricos B;Neemias 12:1;Neemias 12:47;47;membro;;;a atribuir
+225;NEE-013-001;III Históricos B;Neemias 13:1;Ester 1:22;53;membro;;;a atribuir
+226;EST-002-001;III Históricos B;Ester 2:1;Ester 4:17;55;membro;;;a atribuir
+227;EST-005-001;III Históricos B;Ester 5:1;Ester 8:17;55;reserva;;;a atribuir
+228;EST-009-001;III Históricos B;Ester 9:1;Jó 1:22;57;membro;;;a atribuir
+229;JOB-002-001;IV Poéticos;Jó 2:1;Jó 4:21;60;membro;;;a atribuir
+230;JOB-005-001;IV Poéticos;Jó 5:1;Jó 6:30;57;membro;;;a atribuir
+231;JOB-007-001;IV Poéticos;Jó 7:1;Jó 8:22;43;membro;;;a atribuir
+232;JOB-009-001;IV Poéticos;Jó 9:1;Jó 10:22;57;membro;;;a atribuir
+233;JOB-011-001;IV Poéticos;Jó 11:1;Jó 13:28;73;membro;;;a atribuir
+234;JOB-014-001;IV Poéticos;Jó 14:1;Jó 15:35;57;membro;;;a atribuir
+235;JOB-016-001;IV Poéticos;Jó 16:1;Jó 18:21;59;membro;;;a atribuir
+236;JOB-019-001;IV Poéticos;Jó 19:1;Jó 20:29;58;membro;;;a atribuir
+237;JOB-021-001;IV Poéticos;Jó 21:1;Jó 21:34;34;reserva;;;a atribuir
+238;JOB-022-001;IV Poéticos;Jó 22:1;Jó 24:25;72;membro;;;a atribuir
+239;JOB-025-001;IV Poéticos;Jó 25:1;Jó 27:23;43;membro;;;a atribuir
+240;JOB-028-001;IV Poéticos;Jó 28:1;Jó 29:25;53;membro;;;a atribuir
+241;JOB-030-001;IV Poéticos;Jó 30:1;Jó 31:40;71;membro;;;a atribuir
+242;JOB-032-001;IV Poéticos;Jó 32:1;Jó 33:33;55;membro;;;a atribuir
+243;JOB-034-001;IV Poéticos;Jó 34:1;Jó 35:16;53;membro;;;a atribuir
+244;JOB-036-001;IV Poéticos;Jó 36:1;Jó 37:24;57;membro;;;a atribuir
+245;JOB-038-001;IV Poéticos;Jó 38:1;Jó 39:30;71;membro;;;a atribuir
+246;JOB-040-001;IV Poéticos;Jó 40:1;Jó 41:34;58;membro;;;a atribuir
+247;JOB-042-001;IV Poéticos;Jó 42:1;Salmos 3:8;43;membro;;;a atribuir
+248;SAL-004-001;IV Poéticos;Salmos 4:1;Salmos 8:9;56;membro;;;a atribuir
+249;SAL-009-001;IV Poéticos;Salmos 9:1;Salmos 13:6;59;reserva;;;a atribuir
+250;SAL-014-001;IV Poéticos;Salmos 14:1;Salmos 18:18;56;membro;;;a atribuir
+251;SAL-018-019;IV Poéticos;Salmos 18:19;Salmos 20:9;55;membro;;;a atribuir
+252;SAL-021-001;IV Poéticos;Salmos 21:1;Salmos 24:10;60;membro;;;a atribuir
+253;SAL-025-001;IV Poéticos;Salmos 25:1;Salmos 28:9;57;membro;;;a atribuir
+254;SAL-029-001;IV Poéticos;Salmos 29:1;Salmos 32:11;58;membro;;;a atribuir
+255;SAL-033-001;IV Poéticos;Salmos 33:1;Salmos 34:22;44;membro;;;a atribuir
+256;SAL-035-001;IV Poéticos;Salmos 35:1;Salmos 37:40;80;membro;;;a atribuir
+257;SAL-038-001;IV Poéticos;Salmos 38:1;Salmos 39:13;35;membro;;;a atribuir
+258;SAL-040-001;IV Poéticos;Salmos 40:1;Salmos 44:26;72;membro;;;a atribuir
+259;SAL-045-001;IV Poéticos;Salmos 45:1;Salmos 48:14;51;reserva;;;a atribuir
+260;SAL-049-001;IV Poéticos;Salmos 49:1;Salmos 51:19;62;membro;;;a atribuir
+261;SAL-052-001;IV Poéticos;Salmos 52:1;Salmos 55:23;45;membro;;;a atribuir
+262;SAL-056-001;IV Poéticos;Salmos 56:1;Salmos 60:12;64;membro;;;a atribuir
+263;SAL-061-001;IV Poéticos;Salmos 61:1;Salmos 65:13;54;membro;;;a atribuir
+264;SAL-066-001;IV Poéticos;Salmos 66:1;Salmos 68:35;62;membro;;;a atribuir
+265;SAL-069-001;IV Poéticos;Salmos 69:1;Salmos 70:5;41;membro;;;a atribuir
+266;SAL-071-001;IV Poéticos;Salmos 71:1;Salmos 73:28;72;membro;;;a atribuir
+267;SAL-074-001;IV Poéticos;Salmos 74:1;Salmos 76:12;45;membro;;;a atribuir
+268;SAL-077-001;IV Poéticos;Salmos 77:1;Salmos 78:41;61;membro;;;a atribuir
+269;SAL-078-042;IV Poéticos;Salmos 78:42;Salmos 80:19;63;membro;;;a atribuir
+270;SAL-081-001;IV Poéticos;Salmos 81:1;Salmos 84:12;54;membro;;;a atribuir
+271;SAL-085-001;IV Poéticos;Salmos 85:1;Salmos 88:18;55;reserva;;;a atribuir
+272;SAL-089-001;IV Poéticos;Salmos 89:1;Salmos 89:52;52;membro;;;a atribuir
+273;SAL-090-001;IV Poéticos;Salmos 90:1;Salmos 93:5;53;membro;;;a atribuir
+274;SAL-094-001;IV Poéticos;Salmos 94:1;Salmos 97:12;59;membro;;;a atribuir
+275;SAL-098-001;IV Poéticos;Salmos 98:1;Salmos 102:28;59;membro;;;a atribuir
+276;SAL-103-001;IV Poéticos;Salmos 103:1;Salmos 104:35;57;membro;;;a atribuir
+277;SAL-105-001;IV Poéticos;Salmos 105:1;Salmos 105:45;45;membro;;;a atribuir
+278;SAL-106-001;IV Poéticos;Salmos 106:1;Salmos 107:21;69;membro;;;a atribuir
+279;SAL-107-022;IV Poéticos;Salmos 107:22;Salmos 109:31;66;membro;;;a atribuir
+280;SAL-110-001;IV Poéticos;Salmos 110:1;Salmos 114:8;44;membro;;;a atribuir
+281;SAL-115-001;IV Poéticos;Salmos 115:1;Salmos 118:29;68;reserva;;;a atribuir
+282;SAL-119-001;IV Poéticos;Salmos 119:1;Salmos 119:48;48;membro;;;a atribuir
+283;SAL-119-049;IV Poéticos;Salmos 119:49;Salmos 119:104;56;membro;;;a atribuir
+284;SAL-119-105;IV Poéticos;Salmos 119:105;Salmos 119:176;72;membro;;;a atribuir
+285;SAL-120-001;IV Poéticos;Salmos 120:1;Salmos 125:5;41;membro;;;a atribuir
+286;SAL-126-001;IV Poéticos;Salmos 126:1;Salmos 133:3;57;membro;;;a atribuir
+287;SAL-134-001;IV Poéticos;Salmos 134:1;Salmos 137:9;59;membro;;;a atribuir
+288;SAL-138-001;IV Poéticos;Salmos 138:1;Salmos 141:10;55;membro;;;a atribuir
+289;SAL-142-001;IV Poéticos;Salmos 142:1;Salmos 145:21;55;membro;;;a atribuir
+290;SAL-146-001;IV Poéticos;Salmos 146:1;Salmos 150:6;59;membro;;;a atribuir
+291;PRO-001-001;IV Poéticos;Provérbios 1:1;Provérbios 2:22;55;membro;;;a atribuir
+292;PRO-003-001;IV Poéticos;Provérbios 3:1;Provérbios 4:27;62;membro;;;a atribuir
+293;PRO-005-001;IV Poéticos;Provérbios 5:1;Provérbios 6:35;58;reserva;;;a atribuir
+294;PRO-007-001;IV Poéticos;Provérbios 7:1;Provérbios 8:36;63;membro;;;a atribuir
+295;PRO-009-001;IV Poéticos;Provérbios 9:1;Provérbios 10:32;50;membro;;;a atribuir
+296;PRO-011-001;IV Poéticos;Provérbios 11:1;Provérbios 12:28;59;membro;;;a atribuir
+297;PRO-013-001;IV Poéticos;Provérbios 13:1;Provérbios 14:35;60;membro;;;a atribuir
+298;PRO-015-001;IV Poéticos;Provérbios 15:1;Provérbios 15:33;33;membro;;;a atribuir
+299;PRO-016-001;IV Poéticos;Provérbios 16:1;Provérbios 17:28;61;membro;;;a atribuir
+300;PRO-018-001;IV Poéticos;Provérbios 18:1;Provérbios 19:29;53;membro;;;a atribuir
+301;PRO-020-001;IV Poéticos;Provérbios 20:1;Provérbios 21:31;61;membro;;;a atribuir
+302;PRO-022-001;IV Poéticos;Provérbios 22:1;Provérbios 23:35;64;membro;;;a atribuir
+303;PRO-024-001;IV Poéticos;Provérbios 24:1;Provérbios 25:28;62;reserva;;;a atribuir
+304;PRO-026-001;IV Poéticos;Provérbios 26:1;Provérbios 27:27;55;membro;;;a atribuir
+305;PRO-028-001;IV Poéticos;Provérbios 28:1;Provérbios 29:27;55;membro;;;a atribuir
+306;PRO-030-001;IV Poéticos;Provérbios 30:1;Provérbios 31:31;64;membro;;;a atribuir
+307;ECL-001-001;IV Poéticos;Eclesiastes 1:1;Eclesiastes 2:26;44;membro;;;a atribuir
+308;ECL-003-001;IV Poéticos;Eclesiastes 3:1;Eclesiastes 5:20;58;membro;;;a atribuir
+309;ECL-006-001;IV Poéticos;Eclesiastes 6:1;Eclesiastes 8:17;58;membro;;;a atribuir
+310;ECL-009-001;IV Poéticos;Eclesiastes 9:1;Eclesiastes 11:10;48;membro;;;a atribuir
+311;ECL-012-001;IV Poéticos;Eclesiastes 12:1;Cantares 3:11;59;membro;;;a atribuir
+312;CAN-004-001;IV Poéticos;Cantares 4:1;Cantares 7:13;58;membro;;;a atribuir
+313;CAN-008-001;IV Poéticos;Cantares 8:1;Isaías 2:22;67;membro;;;a atribuir
+314;ISA-003-001;V Profetas maiores;Isaías 3:1;Isaías 5:30;62;membro;;;a atribuir
+315;ISA-006-001;V Profetas maiores;Isaías 6:1;Isaías 7:25;38;reserva;;;a atribuir
+316;ISA-008-001;V Profetas maiores;Isaías 8:1;Isaías 10:34;77;membro;;;a atribuir
+317;ISA-011-001;V Profetas maiores;Isaías 11:1;Isaías 13:22;44;membro;;;a atribuir
+318;ISA-014-001;V Profetas maiores;Isaías 14:1;Isaías 16:14;55;membro;;;a atribuir
+319;ISA-017-001;V Profetas maiores;Isaías 17:1;Isaías 20:6;52;membro;;;a atribuir
+320;ISA-021-001;V Profetas maiores;Isaías 21:1;Isaías 23:18;60;membro;;;a atribuir
+321;ISA-024-001;V Profetas maiores;Isaías 24:1;Isaías 26:21;56;membro;;;a atribuir
+322;ISA-027-001;V Profetas maiores;Isaías 27:1;Isaías 29:24;66;membro;;;a atribuir
+323;ISA-030-001;V Profetas maiores;Isaías 30:1;Isaías 31:9;42;membro;;;a atribuir
+324;ISA-032-001;V Profetas maiores;Isaías 32:1;Isaías 34:17;61;membro;;;a atribuir
+325;ISA-035-001;V Profetas maiores;Isaías 35:1;Isaías 37:38;70;reserva;;;a atribuir
+326;ISA-038-001;V Profetas maiores;Isaías 38:1;Isaías 39:8;30;membro;;;a atribuir
+327;ISA-040-001;V Profetas maiores;Isaías 40:1;Isaías 41:29;60;membro;;;a atribuir
+328;ISA-042-001;V Profetas maiores;Isaías 42:1;Isaías 43:28;53;membro;;;a atribuir
+329;ISA-044-001;V Profetas maiores;Isaías 44:1;Isaías 46:13;66;membro;;;a atribuir
+330;ISA-047-001;V Profetas maiores;Isaías 47:1;Isaías 49:26;63;membro;;;a atribuir
+331;ISA-050-001;V Profetas maiores;Isaías 50:1;Isaías 52:15;49;membro;;;a atribuir
+332;ISA-053-001;V Profetas maiores;Isaías 53:1;Isaías 56:12;54;membro;;;a atribuir
+333;ISA-057-001;V Profetas maiores;Isaías 57:1;Isaías 59:21;56;membro;;;a atribuir
+334;ISA-060-001;V Profetas maiores;Isaías 60:1;Isaías 63:19;64;membro;;;a atribuir
+335;ISA-064-001;V Profetas maiores;Isaías 64:1;Isaías 66:24;61;membro;;;a atribuir
+336;JER-001-001;V Profetas maiores;Jeremias 1:1;Jeremias 2:37;56;membro;;;a atribuir
+337;JER-003-001;V Profetas maiores;Jeremias 3:1;Jeremias 4:31;56;reserva;;;a atribuir
+338;JER-005-001;V Profetas maiores;Jeremias 5:1;Jeremias 6:30;61;membro;;;a atribuir
+339;JER-007-001;V Profetas maiores;Jeremias 7:1;Jeremias 8:22;56;membro;;;a atribuir
+340;JER-009-001;V Profetas maiores;Jeremias 9:1;Jeremias 10:25;51;membro;;;a atribuir
+341;JER-011-001;V Profetas maiores;Jeremias 11:1;Jeremias 13:27;67;membro;;;a atribuir
+342;JER-014-001;V Profetas maiores;Jeremias 14:1;Jeremias 15:21;43;membro;;;a atribuir
+343;JER-016-001;V Profetas maiores;Jeremias 16:1;Jeremias 17:27;48;membro;;;a atribuir
+344;JER-018-001;V Profetas maiores;Jeremias 18:1;Jeremias 21:14;70;membro;;;a atribuir
+345;JER-022-001;V Profetas maiores;Jeremias 22:1;Jeremias 23:24;54;membro;;;a atribuir
+346;JER-023-025;V Profetas maiores;Jeremias 23:25;Jeremias 25:38;64;membro;;;a atribuir
+347;JER-026-001;V Profetas maiores;Jeremias 26:1;Jeremias 27:22;46;reserva;;;a atribuir
+348;JER-028-001;V Profetas maiores;Jeremias 28:1;Jeremias 29:32;49;membro;;;a atribuir
+349;JER-030-001;V Profetas maiores;Jeremias 30:1;Jeremias 31:40;64;membro;;;a atribuir
+350;JER-032-001;V Profetas maiores;Jeremias 32:1;Jeremias 33:26;70;membro;;;a atribuir
+351;JER-034-001;V Profetas maiores;Jeremias 34:1;Jeremias 35:19;41;membro;;;a atribuir
+352;JER-036-001;V Profetas maiores;Jeremias 36:1;Jeremias 37:21;53;membro;;;a atribuir
+353;JER-038-001;V Profetas maiores;Jeremias 38:1;Jeremias 40:16;62;membro;;;a atribuir
+354;JER-041-001;V Profetas maiores;Jeremias 41:1;Jeremias 43:13;53;membro;;;a atribuir
+355;JER-044-001;V Profetas maiores;Jeremias 44:1;Jeremias 46:28;63;membro;;;a atribuir
+356;JER-047-001;V Profetas maiores;Jeremias 47:1;Jeremias 48:47;54;membro;;;a atribuir
+357;JER-049-001;V Profetas maiores;Jeremias 49:1;Jeremias 50:21;60;membro;;;a atribuir
+358;JER-050-022;V Profetas maiores;Jeremias 50:22;Jeremias 51:32;57;membro;;;a atribuir
+359;JER-051-033;V Profetas maiores;Jeremias 51:33;Jeremias 52:34;66;reserva;;;a atribuir
+360;LAM-001-001;V Profetas maiores;Lamentações 1:1;Lamentações 2:22;44;membro;;;a atribuir
+361;LAM-003-001;V Profetas maiores;Lamentações 3:1;Lamentações 3:66;66;membro;;;a atribuir
+362;LAM-004-001;V Profetas maiores;Lamentações 4:1;Lamentações 5:22;44;membro;;;a atribuir
+363;EZE-001-001;V Profetas maiores;Ezequiel 1:1;Ezequiel 3:27;65;membro;;;a atribuir
+364;EZE-004-001;V Profetas maiores;Ezequiel 4:1;Ezequiel 6:14;48;membro;;;a atribuir
+365;EZE-007-001;V Profetas maiores;Ezequiel 7:1;Ezequiel 9:11;56;membro;;;a atribuir
+366;EZE-010-001;V Profetas maiores;Ezequiel 10:1;Ezequiel 12:28;75;membro;;;a atribuir
+367;EZE-013-001;V Profetas maiores;Ezequiel 13:1;Ezequiel 14:23;46;membro;;;a atribuir
+368;EZE-015-001;V Profetas maiores;Ezequiel 15:1;Ezequiel 16:47;55;membro;;;a atribuir
+369;EZE-016-048;V Profetas maiores;Ezequiel 16:48;Ezequiel 18:32;72;reserva;;;a atribuir
+370;EZE-019-001;V Profetas maiores;Ezequiel 19:1;Ezequiel 20:27;41;membro;;;a atribuir
+371;EZE-020-028;V Profetas maiores;Ezequiel 20:28;Ezequiel 21:32;54;membro;;;a atribuir
+372;EZE-022-001;V Profetas maiores;Ezequiel 22:1;Ezequiel 23:28;59;membro;;;a atribuir
+373;EZE-023-029;V Profetas maiores;Ezequiel 23:29;Ezequiel 25:17;65;membro;;;a atribuir
+374;EZE-026-001;V Profetas maiores;Ezequiel 26:1;Ezequiel 27:36;57;membro;;;a atribuir
+375;EZE-028-001;V Profetas maiores;Ezequiel 28:1;Ezequiel 29:21;47;membro;;;a atribuir
+376;EZE-030-001;V Profetas maiores;Ezequiel 30:1;Ezequiel 31:18;44;membro;;;a atribuir
+377;EZE-032-001;V Profetas maiores;Ezequiel 32:1;Ezequiel 33:33;65;membro;;;a atribuir
+378;EZE-034-001;V Profetas maiores;Ezequiel 34:1;Ezequiel 36:16;62;membro;;;a atribuir
+379;EZE-036-017;V Profetas maiores;Ezequiel 36:17;Ezequiel 37:28;50;membro;;;a atribuir
+380;EZE-038-001;V Profetas maiores;Ezequiel 38:1;Ezequiel 39:29;52;membro;;;a atribuir
+381;EZE-040-001;V Profetas maiores;Ezequiel 40:1;Ezequiel 41:26;75;reserva;;;a atribuir
+382;EZE-042-001;V Profetas maiores;Ezequiel 42:1;Ezequiel 43:27;47;membro;;;a atribuir
+383;EZE-044-001;V Profetas maiores;Ezequiel 44:1;Ezequiel 45:25;56;membro;;;a atribuir
+384;EZE-046-001;V Profetas maiores;Ezequiel 46:1;Ezequiel 47:23;47;membro;;;a atribuir
+385;EZE-048-001;V Profetas maiores;Ezequiel 48:1;Daniel 1:21;56;membro;;;a atribuir
+386;DAN-002-001;V Profetas maiores;Daniel 2:1;Daniel 3:30;79;membro;;;a atribuir
+387;DAN-004-001;V Profetas maiores;Daniel 4:1;Daniel 4:37;37;membro;;;a atribuir
+388;DAN-005-001;V Profetas maiores;Daniel 5:1;Daniel 6:28;59;membro;;;a atribuir
+389;DAN-007-001;V Profetas maiores;Daniel 7:1;Daniel 8:27;55;membro;;;a atribuir
+390;DAN-009-001;V Profetas maiores;Daniel 9:1;Daniel 11:17;65;membro;;;a atribuir
+391;DAN-011-018;V Profetas maiores;Daniel 11:18;Oseias 1:11;52;reserva;;;a atribuir
+392;OSE-002-001;VI Profetas menores;Oseias 2:1;Oseias 5:15;62;membro;;;a atribuir
+393;OSE-006-001;VI Profetas menores;Oseias 6:1;Oseias 9:17;58;membro;;;a atribuir
+394;OSE-010-001;VI Profetas menores;Oseias 10:1;Oseias 13:16;57;membro;;;a atribuir
+395;OSE-014-001;VI Profetas menores;Oseias 14:1;Joel 2:32;61;membro;;;a atribuir
+396;JOE-003-001;VI Profetas menores;Joel 3:1;Amós 2:16;52;membro;;;a atribuir
+397;AMO-003-001;VI Profetas menores;Amós 3:1;Amós 5:27;55;membro;;;a atribuir
+398;AMO-006-001;VI Profetas menores;Amós 6:1;Amós 9:15;60;membro;;;a atribuir
+399;OBA-001-001;VI Profetas menores;Obadias 1:1;Jonas 2:10;48;membro;;;a atribuir
+400;JON-003-001;VI Profetas menores;Jonas 3:1;Miqueias 3:12;62;membro;;;a atribuir
+401;MIQ-004-001;VI Profetas menores;Miqueias 4:1;Miqueias 7:20;64;membro;;;a atribuir
+402;NAU-001-001;VI Profetas menores;Naum 1:1;Naum 3:19;47;membro;;;a atribuir
+403;HAB-001-001;VI Profetas menores;Habacuque 1:1;Habacuque 3:19;56;reserva;;;a atribuir
+404;SOF-001-001;VI Profetas menores;Sofonias 1:1;Sofonias 3:20;53;membro;;;a atribuir
+405;AGE-001-001;VI Profetas menores;Ageu 1:1;Zacarias 1:21;59;membro;;;a atribuir
+406;ZAC-002-001;VI Profetas menores;Zacarias 2:1;Zacarias 6:15;63;membro;;;a atribuir
+407;ZAC-007-001;VI Profetas menores;Zacarias 7:1;Zacarias 9:17;54;membro;;;a atribuir
+408;ZAC-010-001;VI Profetas menores;Zacarias 10:1;Zacarias 13:9;52;membro;;;a atribuir
+409;ZAC-014-001;VI Profetas menores;Zacarias 14:1;Malaquias 2:17;52;membro;;;a atribuir
+410;MAL-003-001;VI Profetas menores;Malaquias 3:1;Mateus 2:23;72;membro;;;a atribuir
+411;MAT-003-001;VII Evangelhos e Atos;Mateus 3:1;Mateus 4:25;42;membro;;;a atribuir
+412;MAT-005-001;VII Evangelhos e Atos;Mateus 5:1;Mateus 5:48;48;membro;;;a atribuir
+413;MAT-006-001;VII Evangelhos e Atos;Mateus 6:1;Mateus 7:29;63;reserva;;;a atribuir
+414;MAT-008-001;VII Evangelhos e Atos;Mateus 8:1;Mateus 9:38;72;membro;;;a atribuir
+415;MAT-010-001;VII Evangelhos e Atos;Mateus 10:1;Mateus 10:42;42;membro;;;a atribuir
+416;MAT-011-001;VII Evangelhos e Atos;Mateus 11:1;Mateus 12:34;64;membro;;;a atribuir
+417;MAT-012-035;VII Evangelhos e Atos;Mateus 12:35;Mateus 13:41;57;membro;;;a atribuir
+418;MAT-013-042;VII Evangelhos e Atos;Mateus 13:42;Mateus 14:36;53;membro;;;a atribuir
+419;MAT-015-001;VII Evangelhos e Atos;Mateus 15:1;Mateus 16:28;67;membro;;;a atribuir
+420;MAT-017-001;VII Evangelhos e Atos;Mateus 17:1;Mateus 18:35;62;membro;;;a atribuir
+421;MAT-019-001;VII Evangelhos e Atos;Mateus 19:1;Mateus 19:30;30;membro;;;a atribuir
+422;MAT-020-001;VII Evangelhos e Atos;Mateus 20:1;Mateus 21:46;80;membro;;;a atribuir
+423;MAT-022-001;VII Evangelhos e Atos;Mateus 22:1;Mateus 22:46;46;membro;;;a atribuir
+424;MAT-023-001;VII Evangelhos e Atos;Mateus 23:1;Mateus 24:19;58;membro;;;a atribuir
+425;MAT-024-020;VII Evangelhos e Atos;Mateus 24:20;Mateus 25:24;56;reserva;;;a atribuir
+426;MAT-025-025;VII Evangelhos e Atos;Mateus 25:25;Mateus 26:35;57;membro;;;a atribuir
+427;MAT-026-036;VII Evangelhos e Atos;Mateus 26:36;Mateus 27:16;56;membro;;;a atribuir
+428;MAT-027-017;VII Evangelhos e Atos;Mateus 27:17;Mateus 27:66;50;membro;;;a atribuir
+429;MAT-028-001;VII Evangelhos e Atos;Mateus 28:1;Marcos 1:45;65;membro;;;a atribuir
+430;MAR-002-001;VII Evangelhos e Atos;Marcos 2:1;Marcos 3:35;63;membro;;;a atribuir
+431;MAR-004-001;VII Evangelhos e Atos;Marcos 4:1;Marcos 4:41;41;membro;;;a atribuir
+432;MAR-005-001;VII Evangelhos e Atos;Marcos 5:1;Marcos 6:21;64;membro;;;a atribuir
+433;MAR-006-022;VII Evangelhos e Atos;Marcos 6:22;Marcos 7:37;72;membro;;;a atribuir
+434;MAR-008-001;VII Evangelhos e Atos;Marcos 8:1;Marcos 8:38;38;membro;;;a atribuir
+435;MAR-009-001;VII Evangelhos e Atos;Marcos 9:1;Marcos 9:50;50;reserva;;;a atribuir
+436;MAR-010-001;VII Evangelhos e Atos;Marcos 10:1;Marcos 10:52;52;membro;;;a atribuir
+437;MAR-011-001;VII Evangelhos e Atos;Marcos 11:1;Marcos 12:44;77;membro;;;a atribuir
+438;MAR-013-001;VII Evangelhos e Atos;Marcos 13:1;Marcos 13:37;37;membro;;;a atribuir
+439;MAR-014-001;VII Evangelhos e Atos;Marcos 14:1;Marcos 14:72;72;membro;;;a atribuir
+440;MAR-015-001;VII Evangelhos e Atos;Marcos 15:1;Marcos 15:47;47;membro;;;a atribuir
+441;MAR-016-001;VII Evangelhos e Atos;Marcos 16:1;Lucas 1:44;64;membro;;;a atribuir
+442;LUC-001-045;VII Evangelhos e Atos;Lucas 1:45;Lucas 2:21;57;membro;;;a atribuir
+443;LUC-002-022;VII Evangelhos e Atos;Lucas 2:22;Lucas 3:38;69;membro;;;a atribuir
+444;LUC-004-001;VII Evangelhos e Atos;Lucas 4:1;Lucas 4:44;44;membro;;;a atribuir
+445;LUC-005-001;VII Evangelhos e Atos;Lucas 5:1;Lucas 6:17;56;membro;;;a atribuir
+446;LUC-006-018;VII Evangelhos e Atos;Lucas 6:18;Lucas 7:25;57;membro;;;a atribuir
+447;LUC-007-026;VII Evangelhos e Atos;Lucas 7:26;Lucas 8:31;56;reserva;;;a atribuir
+448;LUC-008-032;VII Evangelhos e Atos;Lucas 8:32;Lucas 9:32;57;membro;;;a atribuir
+449;LUC-009-033;VII Evangelhos e Atos;Lucas 9:33;Lucas 10:42;72;membro;;;a atribuir
+450;LUC-011-001;VII Evangelhos e Atos;Lucas 11:1;Lucas 11:54;54;membro;;;a atribuir
+451;LUC-012-001;VII Evangelhos e Atos;Lucas 12:1;Lucas 12:59;59;membro;;;a atribuir
+452;LUC-013-001;VII Evangelhos e Atos;Lucas 13:1;Lucas 13:35;35;membro;;;a atribuir
+453;LUC-014-001;VII Evangelhos e Atos;Lucas 14:1;Lucas 15:32;67;membro;;;a atribuir
+454;LUC-016-001;VII Evangelhos e Atos;Lucas 16:1;Lucas 17:21;52;membro;;;a atribuir
+455;LUC-017-022;VII Evangelhos e Atos;Lucas 17:22;Lucas 18:43;59;membro;;;a atribuir
+456;LUC-019-001;VII Evangelhos e Atos;Lucas 19:1;Lucas 19:48;48;membro;;;a atribuir
+457;LUC-020-001;VII Evangelhos e Atos;Lucas 20:1;Lucas 21:16;63;reserva;;;a atribuir
+458;LUC-021-017;VII Evangelhos e Atos;Lucas 21:17;Lucas 22:34;56;membro;;;a atribuir
+459;LUC-022-035;VII Evangelhos e Atos;Lucas 22:35;Lucas 23:20;57;membro;;;a atribuir
+460;LUC-023-021;VII Evangelhos e Atos;Lucas 23:21;Lucas 24:21;57;membro;;;a atribuir
+461;LUC-024-022;VII Evangelhos e Atos;Lucas 24:22;João 1:24;56;membro;;;a atribuir
+462;JOA-001-025;VII Evangelhos e Atos;João 1:25;João 2:25;52;membro;;;a atribuir
+463;JOA-003-001;VII Evangelhos e Atos;João 3:1;João 4:25;61;membro;;;a atribuir
+464;JOA-004-026;VII Evangelhos e Atos;João 4:26;João 5:28;57;membro;;;a atribuir
+465;JOA-005-029;VII Evangelhos e Atos;João 5:29;João 6:37;56;membro;;;a atribuir
+466;JOA-006-038;VII Evangelhos e Atos;João 6:38;João 7:23;57;membro;;;a atribuir
+467;JOA-007-024;VII Evangelhos e Atos;João 7:24;João 8:26;56;membro;;;a atribuir
+468;JOA-008-027;VII Evangelhos e Atos;João 8:27;João 9:24;57;membro;;;a atribuir
+469;JOA-009-025;VII Evangelhos e Atos;João 9:25;João 10:42;59;reserva;;;a atribuir
+470;JOA-011-001;VII Evangelhos e Atos;João 11:1;João 11:57;57;membro;;;a atribuir
+471;JOA-012-001;VII Evangelhos e Atos;João 12:1;João 12:50;50;membro;;;a atribuir
+472;JOA-013-001;VII Evangelhos e Atos;João 13:1;João 14:31;69;membro;;;a atribuir
+473;JOA-015-001;VII Evangelhos e Atos;João 15:1;João 16:33;60;membro;;;a atribuir
+474;JOA-017-001;VII Evangelhos e Atos;João 17:1;João 18:18;44;membro;;;a atribuir
+475;JOA-018-019;VII Evangelhos e Atos;João 18:19;João 19:42;64;membro;;;a atribuir
+476;JOA-020-001;VII Evangelhos e Atos;João 20:1;João 21:25;56;membro;;;a atribuir
+477;ATO-001-001;VII Evangelhos e Atos;Atos 1:1;Atos 2:24;50;membro;;;a atribuir
+478;ATO-002-025;VII Evangelhos e Atos;Atos 2:25;Atos 3:26;49;membro;;;a atribuir
+479;ATO-004-001;VII Evangelhos e Atos;Atos 4:1;Atos 5:42;79;reserva;;;a atribuir
+480;ATO-006-001;VII Evangelhos e Atos;Atos 6:1;Atos 7:27;42;membro;;;a atribuir
+481;ATO-007-028;VII Evangelhos e Atos;Atos 7:28;Atos 8:23;56;membro;;;a atribuir
+482;ATO-008-024;VII Evangelhos e Atos;Atos 8:24;Atos 9:43;60;membro;;;a atribuir
+483;ATO-010-001;VII Evangelhos e Atos;Atos 10:1;Atos 10:48;48;membro;;;a atribuir
+484;ATO-011-001;VII Evangelhos e Atos;Atos 11:1;Atos 12:25;55;membro;;;a atribuir
+485;ATO-013-001;VII Evangelhos e Atos;Atos 13:1;Atos 13:52;52;membro;;;a atribuir
+486;ATO-014-001;VII Evangelhos e Atos;Atos 14:1;Atos 15:41;69;membro;;;a atribuir
+487;ATO-016-001;VII Evangelhos e Atos;Atos 16:1;Atos 16:40;40;membro;;;a atribuir
+488;ATO-017-001;VII Evangelhos e Atos;Atos 17:1;Atos 18:28;62;membro;;;a atribuir
+489;ATO-019-001;VII Evangelhos e Atos;Atos 19:1;Atos 20:38;79;membro;;;a atribuir
+490;ATO-021-001;VII Evangelhos e Atos;Atos 21:1;Atos 21:40;40;membro;;;a atribuir
+491;ATO-022-001;VII Evangelhos e Atos;Atos 22:1;Atos 23:35;65;reserva;;;a atribuir
+492;ATO-024-001;VII Evangelhos e Atos;Atos 24:1;Atos 25:27;54;membro;;;a atribuir
+493;ATO-026-001;VII Evangelhos e Atos;Atos 26:1;Atos 27:23;55;membro;;;a atribuir
+494;ATO-027-024;VII Evangelhos e Atos;Atos 27:24;Atos 28:31;52;membro;;;a atribuir
+495;ROM-001-001;VIII Epístolas e Apocalipse;Romanos 1:1;Romanos 2:29;61;membro;;;a atribuir
+496;ROM-003-001;VIII Epístolas e Apocalipse;Romanos 3:1;Romanos 4:25;56;membro;;;a atribuir
+497;ROM-005-001;VIII Epístolas e Apocalipse;Romanos 5:1;Romanos 7:25;69;membro;;;a atribuir
+498;ROM-008-001;VIII Epístolas e Apocalipse;Romanos 8:1;Romanos 8:39;39;membro;;;a atribuir
+499;ROM-009-001;VIII Epístolas e Apocalipse;Romanos 9:1;Romanos 10:21;54;membro;;;a atribuir
+500;ROM-011-001;VIII Epístolas e Apocalipse;Romanos 11:1;Romanos 13:14;71;membro;;;a atribuir
+501;ROM-014-001;VIII Epístolas e Apocalipse;Romanos 14:1;Romanos 15:33;56;reserva;;;a atribuir
+502;ROM-016-001;VIII Epístolas e Apocalipse;Romanos 16:1;1 Coríntios 1:31;58;membro;;;a atribuir
+503;1CO-002-001;VIII Epístolas e Apocalipse;1 Coríntios 2:1;1 Coríntios 3:23;39;membro;;;a atribuir
+504;1CO-004-001;VIII Epístolas e Apocalipse;1 Coríntios 4:1;1 Coríntios 6:20;54;membro;;;a atribuir
+505;1CO-007-001;VIII Epístolas e Apocalipse;1 Coríntios 7:1;1 Coríntios 9:27;80;membro;;;a atribuir
+506;1CO-010-001;VIII Epístolas e Apocalipse;1 Coríntios 10:1;1 Coríntios 10:33;33;membro;;;a atribuir
+507;1CO-011-001;VIII Epístolas e Apocalipse;1 Coríntios 11:1;1 Coríntios 12:31;65;membro;;;a atribuir
+508;1CO-013-001;VIII Epístolas e Apocalipse;1 Coríntios 13:1;1 Coríntios 14:40;53;membro;;;a atribuir
+509;1CO-015-001;VIII Epístolas e Apocalipse;1 Coríntios 15:1;1 Coríntios 15:58;58;membro;;;a atribuir
+510;1CO-016-001;VIII Epístolas e Apocalipse;1 Coríntios 16:1;2 Coríntios 2:17;65;membro;;;a atribuir
+511;2CO-003-001;VIII Epístolas e Apocalipse;2 Coríntios 3:1;2 Coríntios 5:21;57;membro;;;a atribuir
+512;2CO-006-001;VIII Epístolas e Apocalipse;2 Coríntios 6:1;2 Coríntios 8:24;58;membro;;;a atribuir
+513;2CO-009-001;VIII Epístolas e Apocalipse;2 Coríntios 9:1;2 Coríntios 11:33;66;reserva;;;a atribuir
+514;2CO-012-001;VIII Epístolas e Apocalipse;2 Coríntios 12:1;2 Coríntios 13:14;35;membro;;;a atribuir
+515;GAL-001-001;VIII Epístolas e Apocalipse;Gálatas 1:1;Gálatas 3:29;74;membro;;;a atribuir
+516;GAL-004-001;VIII Epístolas e Apocalipse;Gálatas 4:1;Gálatas 5:26;57;membro;;;a atribuir
+517;GAL-006-001;VIII Epístolas e Apocalipse;Gálatas 6:1;Efésios 1:23;41;membro;;;a atribuir
+518;EFE-002-001;VIII Epístolas e Apocalipse;Efésios 2:1;Efésios 4:32;75;membro;;;a atribuir
+519;EFE-005-001;VIII Epístolas e Apocalipse;Efésios 5:1;Efésios 5:33;33;membro;;;a atribuir
+520;EFE-006-001;VIII Epístolas e Apocalipse;Efésios 6:1;Filipenses 1:30;54;membro;;;a atribuir
+521;FIL-002-001;VIII Epístolas e Apocalipse;Filipenses 2:1;Filipenses 4:23;74;membro;;;a atribuir
+522;COL-001-001;VIII Epístolas e Apocalipse;Colossenses 1:1;Colossenses 2:23;52;membro;;;a atribuir
+523;COL-003-001;VIII Epístolas e Apocalipse;Colossenses 3:1;1 Tessalonicenses 1:10;53;reserva;;;a atribuir
+524;1TS-002-001;VIII Epístolas e Apocalipse;1 Tessalonicenses 2:1;1 Tessalonicenses 4:18;51;membro;;;a atribuir
+525;1TS-005-001;VIII Epístolas e Apocalipse;1 Tessalonicenses 5:1;2 Tessalonicenses 2:17;57;membro;;;a atribuir
+526;2TS-003-001;VIII Epístolas e Apocalipse;2 Tessalonicenses 3:1;1 Timóteo 3:16;69;membro;;;a atribuir
+527;1TI-004-001;VIII Epístolas e Apocalipse;1 Timóteo 4:1;1 Timóteo 6:21;62;membro;;;a atribuir
+528;2TI-001-001;VIII Epístolas e Apocalipse;2 Timóteo 1:1;2 Timóteo 2:26;44;membro;;;a atribuir
+529;2TI-003-001;VIII Epístolas e Apocalipse;2 Timóteo 3:1;Tito 1:16;55;membro;;;a atribuir
+530;TIT-002-001;VIII Epístolas e Apocalipse;Tito 2:1;Filemom 1:25;55;membro;;;a atribuir
+531;HEB-001-001;VIII Epístolas e Apocalipse;Hebreus 1:1;Hebreus 4:16;67;membro;;;a atribuir
+532;HEB-005-001;VIII Epístolas e Apocalipse;Hebreus 5:1;Hebreus 7:28;62;membro;;;a atribuir
+533;HEB-008-001;VIII Epístolas e Apocalipse;Hebreus 8:1;Hebreus 9:28;41;membro;;;a atribuir
+534;HEB-010-001;VIII Epístolas e Apocalipse;Hebreus 10:1;Hebreus 11:24;63;membro;;;a atribuir
+535;HEB-011-025;VIII Epístolas e Apocalipse;Hebreus 11:25;Hebreus 12:29;45;reserva;;;a atribuir
+536;HEB-013-001;VIII Epístolas e Apocalipse;Hebreus 13:1;Tiago 2:26;78;membro;;;a atribuir
+537;TIA-003-001;VIII Epístolas e Apocalipse;Tiago 3:1;Tiago 5:20;55;membro;;;a atribuir
+538;1PE-001-001;VIII Epístolas e Apocalipse;1 Pedro 1:1;1 Pedro 2:25;50;membro;;;a atribuir
+539;1PE-003-001;VIII Epístolas e Apocalipse;1 Pedro 3:1;1 Pedro 5:14;55;membro;;;a atribuir
+540;2PE-001-001;VIII Epístolas e Apocalipse;2 Pedro 1:1;2 Pedro 3:18;61;membro;;;a atribuir
+541;1JO-001-001;VIII Epístolas e Apocalipse;1 João 1:1;1 João 3:24;63;membro;;;a atribuir
+542;1JO-004-001;VIII Epístolas e Apocalipse;1 João 4:1;1 João 5:21;42;membro;;;a atribuir
+543;2JO-001-001;VIII Epístolas e Apocalipse;2 João 1:1;Judas 1:25;52;membro;;;a atribuir
+544;APO-001-001;VIII Epístolas e Apocalipse;Apocalipse 1:1;Apocalipse 3:22;71;membro;;;a atribuir
+545;APO-004-001;VIII Epístolas e Apocalipse;Apocalipse 4:1;Apocalipse 6:17;42;reserva;;;a atribuir
+546;APO-007-001;VIII Epístolas e Apocalipse;Apocalipse 7:1;Apocalipse 10:11;62;membro;;;a atribuir
+547;APO-011-001;VIII Epístolas e Apocalipse;Apocalipse 11:1;Apocalipse 13:18;54;membro;;;a atribuir
+548;APO-014-001;VIII Epístolas e Apocalipse;Apocalipse 14:1;Apocalipse 17:18;67;membro;;;a atribuir
+549;APO-018-001;VIII Epístolas e Apocalipse;Apocalipse 18:1;Apocalipse 19:21;45;membro;;;a atribuir
+550;APO-020-001;VIII Epístolas e Apocalipse;Apocalipse 20:1;Apocalipse 22:21;63;membro;;;a atribuir

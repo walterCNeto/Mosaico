@@ -1,0 +1,50 @@
+# Mosaico 2027
+
+Uma Bíblia inteira escrita à mão pelos membros batizados das Igrejas Adventistas do Brooklin e de Moema, com conclusão prevista para o Natal de 2027.
+
+Cada membro recebe um trecho contínuo de cerca de 57 versículos, escreve em uma folha padronizada durante as sessões nas igrejas, e o conjunto vira uma coleção encadernada, um painel-mosaico e uma página pública com todo o registro da jornada.
+
+## Números de referência
+
+| Item | Valor |
+|---|---|
+| Versículos | 31.102 |
+| Capítulos | 1.189 |
+| Membros (estimativa preliminar) | 500 |
+| Blocos de reserva | 50 |
+| Média por bloco | 56,549 versículos |
+| Cortes no fim de capítulo | 86,703% |
+| Tempo de escrita por pessoa | 2 a 3 horas |
+
+## Estrutura
+
+```
+planejamento/   decisões e desenho do projeto (um arquivo por tema)
+dados/          distribuição dos blocos (CSV) gerada pelo script
+scripts/        distribuir.py
+registro/       diário, pauta editorial, termos e modelos de captação
+docs/           página pública do projeto (GitHub Pages)
+IDEIAS.md       backlog de ideias ainda não decididas
+```
+
+## Como gerar a distribuição
+
+```bash
+pip install pythonbible
+python scripts/distribuir.py --membros 500 --reserva 0.10
+```
+
+Quando a secretaria fechar o número real de batizados, basta rodar de novo com o valor correto.
+
+Os outros scripts (rodar de dentro de `scripts/`):
+
+```bash
+python plano_leitura.py      # plano de leitura semanal e pauta editorial base
+python exportar_site.py      # atualiza os dados da página depois de mexer nos CSVs
+```
+
+Para atualizar o contador e o mapa da página, mude o `status` dos blocos em `dados/distribuicao.csv`, rode `exportar_site.py` e faça o push.
+
+## Página do projeto
+
+Ative em Settings → Pages → Source `main` / pasta `/docs`. A página fica em `https://waltercneto.github.io/Mosaico/`.
