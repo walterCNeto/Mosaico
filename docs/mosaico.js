@@ -5,7 +5,7 @@
   const PREVIA = new URLSearchParams(location.search).has("previa");
   const NS = "http://www.w3.org/2000/svg";
   const CONCLUIDO = new Set(["concluido", "concluído", "revisado", "digitalizado", "encadernado"]);
-  const MISTURA = ["#1f3a5f", "#d4a017", "#2d5a87", "#e0b13a", "#3a4f8a", "#c8891c", "#264653", "#f0c75e", "#3b3561", "#b8860b"];
+  const MISTURA = ["#0c296d", "#d4a017", "#2f56a3", "#e0b13a", "#1d4289", "#c8891c", "#3a63ad", "#f0c75e", "#14357a", "#b8860b"];
   const $ = id => document.getElementById(id);
   const fmt = n => n.toLocaleString("pt-BR");
   const j = p => fetch(p, { cache: "no-store" }).then(r => r.json());
@@ -23,7 +23,7 @@
       const todos = blocos.every(x => CONCLUIDO.has(x.s));
       return CFG.REVELACAO === "final" && !todos && !PREVIA ? MISTURA[i % MISTURA.length] : pecas[i].cor;
     }
-    return { livre: "#e8e1d2", reservado: "#d6d0c4", escrito: "#a9a294" }[e] || "#e8e1d2";
+    return { livre: "#e8eaee", reservado: "#c9cdd4", escrito: "#9298a3" }[e] || "#e8eaee";
   }
 
   function pintar() {

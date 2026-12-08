@@ -15,7 +15,7 @@ from shapely.geometry import MultiPoint, Point, box
 from shapely.ops import voronoi_diagram
 
 RAIZ = Path(__file__).resolve().parents[1]
-FUNDO = ["#1f3a5f", "#24476e", "#2d5a87", "#1b2f4d", "#3a4f8a", "#2c3e73", "#33658a", "#264653", "#3b3561", "#2a4d69"]
+FUNDO = ["#0c296d", "#14357a", "#1d4289", "#2f56a3", "#3a63ad", "#0f2f74", "#23488f", "#4a72b8", "#16397f", "#5b80c2"]
 LETRA = ["#d4a017", "#e0b13a", "#c8891c", "#f0c75e", "#b8860b", "#e6a93a", "#dcae4f", "#f2d27a"]
 GLIFOS = {  # 6 colunas x 9 linhas, traço de 2 peças
  "J": ["..####", "....##", "....##", "....##", "....##", "....##", "##..##", "######", ".####."],
@@ -67,7 +67,7 @@ def main():
         cor = rnd.choice(LETRA if eh_letra else FUNDO)
         coords = [(round(x, 1), round(y, 1)) for x, y in g.exterior.coords[:-1]]
         saida.append({"b": i + 1, "p": " ".join(f"{x},{y}" for x, y in coords), "cor": cor, "l": eh_letra})
-        dp.polygon(coords, fill=cor, outline="#f7f3ea", width=3)
+        dp.polygon(coords, fill=cor, outline="#f3f6fb", width=3)
 
     out = RAIZ / "docs" / "data"
     json.dump({"w": W, "h": H, "palavra": a.palavra, "pecas": saida}, open(out / "mosaico.json", "w"), separators=(",", ":"))

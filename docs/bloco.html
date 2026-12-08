@@ -5,28 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mosaico 2027 — Trecho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
 <style>
-  :root{--papel:#f7f3ea;--tinta:#1d1b18;--suave:#6b655b;--linha:#ddd5c4;--ouro:#9a7b3f}
+  :root{--azul:#0c296d;--azul2:#2f56a3;--celeste:#98b3e2;--papel:#f3f6fb;--tinta:#0f1d3a;--suave:#5a6684;--linha:#d6deed;--ouro:#c9952b}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--papel);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif}
   main{max-width:900px;margin:0 auto;padding:32px 24px 80px}
   a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
+  .topo{background:var(--azul);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px}
+  .topo img{width:40px;height:40px;border-radius:8px}
+  .topo a{color:#fff;text-decoration:none;font:600 15px "Josefin Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+  h1{color:var(--azul)}
   .voltar{font-size:14px;text-decoration:none;color:var(--suave)}
   .selo{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--ouro);margin-top:28px}
-  h1{font:600 clamp(32px,6vw,48px)/1.15 "Cormorant Garamond",serif;margin:8px 0 6px;font-variant-numeric:lining-nums}
+  h1{font:600 clamp(32px,6vw,48px)/1.15 "Josefin Sans",sans-serif;margin:8px 0 6px;font-variant-numeric:lining-nums}
   .rot{font-size:13px;color:var(--suave)}
   .caps{margin-top:10px;font-size:14px;line-height:1.9}
   .visor{margin-top:28px;background:#fff;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
   .visor iframe{display:block;width:100%;height:min(90vh,1200px);border:0}
   .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .btn{display:inline-block;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:4px;background:var(--tinta);color:var(--papel);text-decoration:none}
-  .btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+  .btn{display:inline-block;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:4px;background:var(--azul);color:#fff;text-decoration:none}
+  .btn.sec{background:transparent;color:var(--azul);border:1px solid var(--azul)}
   .aviso{margin-top:28px;padding:20px;background:#fff;border:1px solid var(--linha);border-radius:8px}
   footer{margin-top:48px;font-size:12px;color:var(--suave);text-align:center}
 </style>
 </head>
 <body>
+<div class="topo"><img src="img/logo-brooklin.jpg" alt="Adventistas Brooklin"><a href="./">Mosaico 2027</a></div>
 <main>
   <a class="voltar" href="./">← Voltar ao mosaico</a>
   <div class="selo">Mosaico 2027 · Igreja Adventista do Brooklin</div>
