@@ -9,11 +9,11 @@
 
 ## Atribuição
 
-- **Sorteio em culto** no lançamento, porque a escolha livre concentra todo mundo nos trechos famosos.
-- **Trechos simbólicos** reservados por decisão da comissão (ver `IDEIAS.md`).
-- **Famílias** podem pedir blocos seguidos.
-- **As duas igrejas misturadas** em toda a Bíblia, para que o mosaico seja um só.
+- **Reserva pela página**, com nome, em qualquer ordem (ver `10-mosaico-e-reservas.md`). A Bíblia inteira é escrita ao mesmo tempo.
+- **Trechos simbólicos** podem ser reservados pela curadoria antes de abrir as reservas (ver `IDEIAS.md`).
+- **Famílias** podem reservar blocos vizinhos.
+- **Quem não usa internet** reserva com a secretaria, que preenche a planilha.
 
 ## Status de cada bloco
 
-`a atribuir` → `atribuído` → `escrito` → `revisado` → `reescrever` (se necessário) → `digitalizado` → `encadernado`
+`livre` → `reservado` → `escrito` → `concluido` (revisado e digitalizado pela curadoria)

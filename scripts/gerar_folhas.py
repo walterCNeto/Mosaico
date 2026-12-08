@@ -4,6 +4,7 @@ Uso:
   python gerar_folhas.py --modelo              folha em branco para treino e para a gráfica
   python gerar_folhas.py --bloco 1             folhas de um bloco, com cabeçalho e QR preenchidos
   python gerar_folhas.py --todos               uma pasta com todos os blocos
+  python gerar_folhas.py --todos --saida docs/folhas   PDFs para download na página
 Saída: folhas/*.pdf      Requer: pip install reportlab qrcode
 """
 import argparse, csv, math
@@ -38,7 +39,7 @@ def pagina(c, bloco=None, p=None, tot=None):
         c.setFont("Times-Bold", 15); c.drawString(M_COSTURA, H-21*mm, f"{bloco['inicio']}  a  {bloco['fim']}")
         c.setFont("Helvetica", 8.5); c.setFillColor(CINZA_TXT)
         c.drawString(M_COSTURA, H-27*mm, f"Bloco {bloco['bloco']}  ·  {bloco['codigo']}  ·  Vol. {bloco['volume']}  ·  folha {p} de {tot}")
-        qr(c, f"MOSAICO|{bloco['codigo']}|{p}", W-M_EXT-20*mm, H-31*mm, 20*mm)
+        qr(c, f"MOSAICO|{int(bloco['bloco']):03d}|{bloco['codigo']}|{p:02d}|{tot:02d}", W-M_EXT-20*mm, H-31*mm, 20*mm)
     else:
         c.setFont("Helvetica", 8.5); c.setFillColor(CINZA_TXT)
         c.drawString(M_COSTURA, H-21*mm, "Trecho  ______________________________  a  ______________________________")
@@ -53,24 +54,29 @@ def pagina(c, bloco=None, p=None, tot=None):
     # rodapé
     c.setFillColor(CINZA_TXT); c.setFont("Helvetica", 7.5)
     c.drawString(M_COSTURA, 12*mm, "Nome  ____________________________________   ( ) Brooklin  ( ) Moema   Data ___/___/2027   Rubrica _________")
-    c.drawRightString(W-M_EXT, 7*mm, "Tinta pigmentada preta 0,5 · sem corretivo · escrever só na frente")
+    c.drawString(M_COSTURA, 7*mm, "Tinta pigmentada preta 0,5 · sem corretivo · escrever só na frente")
+    if bloco:  # carimbo de sequência, usado na digitalização para ordenar as folhas
+        c.setFillColor(black); c.setFont("Helvetica-Bold", 11)
+        c.drawRightString(W-M_EXT, 9*mm, f"Nº {int(bloco['bloco']):03d}.{p:02d}")
+        c.setFont("Helvetica", 6.5); c.setFillColor(CINZA_TXT)
+        c.drawRightString(W-M_EXT, 5.5*mm, f"{bloco['codigo']} · {p}/{tot}")
     c.showPage()
     return n
 
 def gerar_bloco(b, out):
     tot = math.ceil(int(b["versiculos"]) / VERS_POR_PAGINA) + 1  # +1 folha de folga
-    c = canvas.Canvas(str(out / f"{int(b['bloco']):03d}-{b['codigo']}.pdf"), pagesize=A4)
+    c = canvas.Canvas(str(out / f"{int(b['bloco']):03d}-{b['codigo']}.pdf"), pagesize=A4, pageCompression=1)
     c.setTitle(f"Mosaico · Bloco {b['bloco']}")
     for p in range(1, tot+1): pagina(c, b, p, tot)
     c.save()
 
 def main():
-    ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--saida", default="folhas", help="pasta de saída relativa à raiz (use docs/folhas para a página)"); g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--modelo", action="store_true"); g.add_argument("--bloco", type=int); g.add_argument("--todos", action="store_true")
     a = ap.parse_args()
-    out = RAIZ / "folhas"; out.mkdir(exist_ok=True)
+    out = RAIZ / a.saida; out.mkdir(parents=True, exist_ok=True)
     if a.modelo:
-        c = canvas.Canvas(str(out / "folha-modelo.pdf"), pagesize=A4); c.setTitle("Mosaico · Folha modelo")
+        c = canvas.Canvas(str(out / "folha-modelo.pdf"), pagesize=A4, pageCompression=1); c.setTitle("Mosaico · Folha modelo")
         print("linhas por folha:", pagina(c)); c.save(); return
     with open(RAIZ / "dados" / "distribuicao.csv", encoding="utf-8-sig") as f:
         blocos = list(csv.DictReader(f, delimiter=";"))

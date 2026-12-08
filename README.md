@@ -23,14 +23,15 @@ planejamento/   decisões e desenho do projeto (um arquivo por tema)
 dados/          distribuição dos blocos (CSV) gerada pelo script
 scripts/        distribuir.py
 registro/       diário, pauta editorial, termos e modelos de captação
-docs/           página pública do projeto (GitHub Pages)
+docs/           página pública do projeto (GitHub Pages), com o mosaico e as reservas
+backend/        Apps Script da planilha de reservas e curadoria
 IDEIAS.md       backlog de ideias ainda não decididas
 ```
 
 ## Como gerar a distribuição
 
 ```bash
-pip install pythonbible reportlab qrcode
+pip install pythonbible reportlab qrcode shapely pillow numpy
 python scripts/distribuir.py --membros 500 --reserva 0.10
 ```
 
@@ -43,9 +44,11 @@ python plano_leitura.py      # plano de leitura semanal e pauta editorial base
 python exportar_site.py      # atualiza os dados da página depois de mexer nos CSVs
 python gerar_folhas.py --modelo   # folha padrão em branco (A4)
 python gerar_folhas.py --bloco 1  # folhas de um bloco com cabeçalho e QR
+python gerar_folhas.py --todos --saida docs/folhas  # PDFs de todos os blocos para a página
+python gerar_mosaico.py           # desenho do mosaico (peças e revelação)
 ```
 
-Para atualizar o contador e o mapa da página, mude o `status` dos blocos em `dados/distribuicao.csv`, rode `exportar_site.py` e faça o push.
+As reservas e o status de cada bloco vivem na planilha da curadoria (ver `backend/LEIAME.md`), e a página lê a planilha a cada visita.
 
 ## Página do projeto
 

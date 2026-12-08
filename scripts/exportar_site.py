@@ -16,7 +16,8 @@ def ler(p):
 blocos = ler(raiz / "dados" / "distribuicao.csv")
 prontos = {"revisado", "digitalizado", "encadernado"}
 json.dump([{"b": int(r["bloco"]), "c": r["codigo"], "v": r["volume"], "i": r["inicio"], "f": r["fim"],
-            "n": int(r["versiculos"]), "s": r["status"], "t": r["tipo"]} for r in blocos],
+            "n": int(r["versiculos"]), "s": r["status"], "t": r["tipo"],
+            "pdf": f'folhas/{int(r["bloco"]):03d}-{r["codigo"]}.pdf'} for r in blocos],
           open(out / "blocos.json", "w", encoding="utf-8"), ensure_ascii=False)
 escritos = sum(int(r["versiculos"]) for r in blocos if r["status"] in prontos | {"escrito"})
 json.dump({"total": sum(int(r["versiculos"]) for r in blocos), "escritos": escritos,
