@@ -4,5 +4,5 @@ rem Ajuste as duas linhas abaixo uma vez.
 set ENTRADA=%USERPROFILE%\Desktop\Mosaico-scanner
 set SAIDA=G:\Meu Drive\Mosaico - digitalizacoes
 if not "%~1"=="" set ENTRADA=%~1
-python "%~dp0curadoria.py" "%ENTRADA%" --saida "%SAIDA%"
+"%USERPROFILE%\anaconda3\envs\mosaico\python.exe" "%~dp0curadoria.py" "%ENTRADA%" --saida "%SAIDA%"
 pause
