@@ -1,0 +1,81 @@
+"""Gera o título MOSAICO feito de peças de mosaico (SVG) para o topo do site.
+
+Uso:  python gerar_titulo.py [--texto MOSAICO] [--espaco 0.16]
+Saída: docs/img/titulo-mosaico.svg
+Fonte: Josefin Sans Bold (SIL Open Font License), em scripts/fontes.
+Requer: pip install shapely pillow numpy opencv-python
+"""
+import argparse, random
+from pathlib import Path
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from shapely.geometry import MultiPoint, Polygon, box
+from shapely.ops import unary_union, voronoi_diagram
+
+RAIZ = Path(__file__).resolve().parents[1]
+CLAROS = ["#ffffff", "#f4f7fd", "#e8eef9", "#dbe5f7", "#cddcf3", "#c0d2ef", "#b3c8ea", "#98b3e2"]
+DOURADOS = ["#e0b13a", "#f0c75e", "#d4a017", "#f2d27a"]
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--texto", default="MOSAICO")
+    ap.add_argument("--espaco", type=float, default=0.16, help="espaço entre letras, em fração da altura")
+    ap.add_argument("--peca", type=float, default=13, help="tamanho médio das peças, em pixels")
+    ap.add_argument("--semente", type=int, default=7)
+    a = ap.parse_args()
+    rnd = random.Random(a.semente)
+    fonte = ImageFont.truetype(str(RAIZ / "scripts/fontes/JosefinSans-Bold.ttf"), 260)
+
+    # desenha as letras com espaçamento próprio
+    larg = [fonte.getbbox(c)[2] - fonte.getbbox(c)[0] for c in a.texto]
+    esp = int(260 * a.espaco)
+    W = sum(larg) + esp * (len(a.texto) - 1) + 40
+    img = Image.new("L", (W, 320), 0); d = ImageDraw.Draw(img); x = 20
+    for c, w in zip(a.texto, larg):
+        d.text((x - fonte.getbbox(c)[0], 20), c, font=fonte, fill=255); x += w + esp
+    m = np.array(img); ys, xs = np.where(m > 127)
+    m = m[ys.min() - 6: ys.max() + 7, xs.min() - 6: xs.max() + 7]; H, W = m.shape
+
+    # contorno das letras como polígonos (com os vãos do O e do A)
+    conts, hier = cv2.findContours((m > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    formas = []
+    for i, c in enumerate(conts):
+        if hier[0][i][3] != -1 or len(c) < 3: continue
+        furos = []; k = hier[0][i][2]
+        while k != -1:
+            if len(conts[k]) >= 3: furos.append(conts[k].reshape(-1, 2))
+            k = hier[0][k][0]
+        formas.append(Polygon(c.reshape(-1, 2), furos).buffer(0))
+    letras = unary_union(formas)
+
+    # pontos numa grade tremida dentro das letras, depois relaxados
+    s = a.peca; pts = []
+    for y in np.arange(s / 2, H, s * 0.87):
+        for x in np.arange(s / 2 + (s / 2 if int(y / s) % 2 else 0), W, s):
+            px, py = x + rnd.uniform(-s * .3, s * .3), y + rnd.uniform(-s * .3, s * .3)
+            if 0 <= int(py) < H and 0 <= int(px) < W and m[int(py), int(px)] > 127: pts.append((px, py))
+    caixa = box(0, 0, W, H)
+    pecas = []
+    for g in voronoi_diagram(MultiPoint(pts), envelope=caixa).geoms:
+        p = g.intersection(letras).buffer(-1.1, join_style=2)
+        if p.is_empty or p.area < 6: continue
+        for parte in getattr(p, "geoms", [p]):
+            if parte.area >= 6: pecas.append(parte)
+
+    # SVG com montagem animada (as peças aparecem em ordem aleatória, da esquerda para a direita)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{a.texto}">',
+           '<style>polygon{animation:entra .5s ease-out both}@keyframes entra{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}'
+           '@media (prefers-reduced-motion:reduce){polygon{animation:none}}</style>']
+    for p in sorted(pecas, key=lambda q: q.centroid.x):
+        cor = rnd.choice(DOURADOS) if rnd.random() < .07 else rnd.choice(CLAROS)
+        cx, cy = p.centroid.x, p.centroid.y
+        atraso = cx / W * 1.2 + rnd.uniform(0, .5)
+        pt = " ".join(f"{x:.1f},{y:.1f}" for x, y in p.exterior.coords[:-1])
+        out.append(f'<polygon points="{pt}" fill="{cor}" style="transform-origin:{cx:.0f}px {cy:.0f}px;animation-delay:{atraso:.2f}s"/>')
+    out.append("</svg>")
+    (RAIZ / "docs/img").mkdir(exist_ok=True)
+    (RAIZ / "docs/img/titulo-mosaico.svg").write_text("\n".join(out), encoding="utf-8")
+    print(f"{len(pecas)} peças, {W}x{H}, {sum(len(x) for x in out)/1024:.0f} KB")
+
+if __name__ == "__main__":
+    main()
