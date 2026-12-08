@@ -38,7 +38,7 @@ function doGet() {
   for (let i = 1; i < v.length; i++) {
     const r = v[i], s = String(r[h.status] || '').trim().toLowerCase();
     if (LIVRES.indexOf(s) >= 0 && !r[h.scan_url]) continue;  // só manda o que mudou
-    out.push({ b: Number(r[h.bloco]), s: s || 'livre', n: r[h.nome_publico] || '', ig: r[h.igreja] || '', scan: r[h.scan_url] || '' });
+    out.push({ b: Number(r[h.bloco]), s: s || 'livre', scan: r[h.scan_url] || '' });  // sem nomes no público
   }
   return json_({ ok: true, blocos: out, em: new Date().toISOString() });
 }
@@ -48,12 +48,12 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, erro: 'Pedido inválido.' }); }
   const p = PropertiesService.getScriptProperties();
   if (String(d.codigo || '').trim().toUpperCase() !== String(p.getProperty('CODIGO')).toUpperCase())
-    return json_({ ok: false, erro: 'Código do Mosaico incorreto. Ele é anunciado no culto e na secretaria.' });
+    return json_({ ok: false, erro: 'Senha do Mosaico incorreta. Ela é divulgada no culto e no grupo da igreja.' });
   const tel = String(d.telefone || '').replace(/\D/g, '');
   const nome = String(d.nome || '').trim().slice(0, 80);
   const igreja = String(d.igreja || '').trim().slice(0, 60);
   if (!nome || tel.length < 10) return json_({ ok: false, erro: 'Preencha nome e WhatsApp com DDD.' });
-  const publico = d.mostrar ? String(d.nome_publico || nome).trim().slice(0, 40) : 'Membro da comunidade';
+  const publico = '';  // a página mostra só o status, sem nomes
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return json_({ ok: false, erro: 'Muita gente reservando agora. Tente de novo em alguns segundos.' });
@@ -76,6 +76,6 @@ function doPost(e) {
     const set = (col, val) => sh.getRange(linha + 1, h[col] + 1).setValue(val);
     set('status', 'reservado'); set('nome_publico', publico); set('igreja', igreja);
     set('nome_completo', nome); set('telefone', "'" + tel); set('reservado_em', new Date());
-    return json_({ ok: true, bloco: Number(d.bloco), n: publico, ig: igreja });
+    return json_({ ok: true, bloco: Number(d.bloco) });
   } finally { lock.releaseLock(); }
 }

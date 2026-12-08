@@ -4,13 +4,12 @@
 
 Não existe ordem de escrita. Cada membro escolhe e reserva um trecho livre na página, e a Bíblia inteira é escrita em paralelo ao longo do ano. O plano de leitura semanal continua em ordem, mas é independente da escrita.
 
-## Reserva com nome
+## Reserva
 
-- Ao clicar numa peça livre, a pessoa preenche nome completo, igreja, WhatsApp, o nome que vai aparecer, a igreja ou grupo (opcional) e o código do Mosaico anunciado no culto.
-- Quem não quer o nome exposto marca "prefiro não mostrar" e aparece como "Membro da comunidade".
+- Ao clicar numa peça livre, a pessoa preenche nome completo, WhatsApp, igreja ou grupo (opcional) e a senha do Mosaico divulgada no culto e no grupo da igreja.
+- A página não mostra nomes. Cada peça aparece só com o status (livre, reservado, escrito, concluído). Quem é o dono de cada trecho fica na planilha da curadoria.
 - Cada WhatsApp reserva um bloco (ajustável), para ninguém segurar vários trechos.
 - Os blocos de reserva (50) não aparecem para reserva livre e ficam para quem chegar à comunidade durante o ano, liberados pela curadoria.
-- Nome completo e WhatsApp ficam só na planilha da curadoria. A página mostra apenas o nome de exibição.
 - Montagem técnica em `backend/LEIAME.md`.
 
 ## Estados de cada peça
@@ -18,7 +17,7 @@ Não existe ordem de escrita. Cada membro escolhe e reserva um trecho livre na p
 | Estado | Cor na página | Quem muda |
 |---|---|---|
 | Livre | bege claro | — |
-| Reservado | cinza claro, com o nome | o membro, pela página |
+| Reservado | cinza claro | o membro, pela página |
 | Escrito | cinza mais escuro, aguardando curadoria | curadoria, ao receber o envelope |
 | Concluído | a cor definitiva da peça no vitral | curadoria, depois de revisar e digitalizar |
 
