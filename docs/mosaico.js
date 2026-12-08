@@ -67,7 +67,7 @@
       <a class="btn sec" href="https://github.com/walterCNeto/Mosaico/blob/main/planejamento/09-padrao-de-escrita.md" target="_blank" rel="noopener">Como escrever</a>`;
     const quem = b.nome ? `<b>${esc(b.nome)}</b>${b.ig && !b.nome.startsWith("Membro") ? ` · ${esc(b.ig)}` : ""}` : "";
     if (e === "livre" && b.t === "reserva") {
-      corpo.innerHTML = `<p>Este bloco está guardado para quem for batizado durante 2027. Se é o seu caso, fale com a curadoria.</p>`;
+      corpo.innerHTML = `<p>Este bloco está guardado para quem chegar à comunidade durante o ano. Se é o seu caso, fale com a curadoria.</p>`;
     } else if (e === "livre") {
       corpo.innerHTML = API ? formulario() : `<p>Este trecho está livre. As reservas abrem no culto de lançamento.</p>`;
       if (API) ligarFormulario(b);
@@ -89,8 +89,8 @@
     <form id="f-res" class="form" novalidate>
       <label class="campo"><span>Nome completo</span>
         <input name="nome" required maxlength="80" autocomplete="name"></label>
-      <label class="campo"><span>Igreja</span>
-        <select name="igreja" required><option value="">Escolha</option><option>Brooklin</option><option>Moema</option></select></label>
+      <label class="campo"><span>Igreja ou grupo</span>
+        <input name="igreja" maxlength="60" autocomplete="off" placeholder="Opcional"></label>
       <label class="campo"><span>WhatsApp com DDD</span>
         <input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16"></label>
       <label class="campo"><span>Código do Mosaico</span>
@@ -114,19 +114,19 @@
     const atualizar = () => {
       const anon = f.anonimo.checked; f.nome_publico.disabled = anon;
       const ig = f.igreja.value;
-      prev.textContent = anon ? (ig === "Moema" ? "Membro de Moema" : ig === "Brooklin" ? "Membro do Brooklin" : "Membro da igreja")
+      prev.textContent = anon ? "Membro da comunidade"
                               : (f.nome_publico.value.trim() || "—");
     };
     f.nome.addEventListener("input", () => { if (!f.nome_publico.dataset.mexido) f.nome_publico.value = iniciais(f.nome.value); atualizar(); });
     f.nome_publico.addEventListener("input", () => { f.nome_publico.dataset.mexido = 1; atualizar(); });
-    f.anonimo.addEventListener("change", atualizar); f.igreja.addEventListener("change", atualizar);
+    f.anonimo.addEventListener("change", atualizar);
     f.telefone.addEventListener("input", () => {
       const d = f.telefone.value.replace(/\D/g, "").slice(0, 11);
       f.telefone.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
     });
     f.addEventListener("submit", async ev => {
       ev.preventDefault(); msg.className = "";
-      const falta = !f.nome.value.trim() ? f.nome : !f.igreja.value ? f.igreja
+      const falta = !f.nome.value.trim() ? f.nome
         : f.telefone.value.replace(/\D/g, "").length < 10 ? f.telefone : !f.codigo.value.trim() ? f.codigo : null;
       if (falta) { msg.className = "erro"; msg.textContent = "Preencha os campos que faltam."; falta.focus(); return; }
       msg.textContent = "Reservando…"; f.querySelector("button").disabled = true;

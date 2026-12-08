@@ -1,6 +1,6 @@
 # Mosaico 2027
 
-Uma Bíblia inteira escrita à mão pelos membros batizados das Igrejas Adventistas do Brooklin e de Moema, com conclusão prevista para o Natal de 2027.
+Uma Bíblia inteira escrita à mão pelos membros da comunidade da Igreja Adventista do Brooklin, com conclusão prevista para o Natal de 2027.
 
 Cada membro recebe um trecho contínuo de cerca de 57 versículos, escreve em uma folha padronizada durante as sessões nas igrejas, e o conjunto vira uma coleção encadernada, um painel-mosaico e uma página pública com todo o registro da jornada.
 
@@ -35,7 +35,7 @@ pip install pythonbible reportlab qrcode shapely pillow numpy
 python scripts/distribuir.py --membros 500 --reserva 0.10
 ```
 
-Quando a secretaria fechar o número real de batizados, basta rodar de novo com o valor correto.
+Quando a secretaria fechar o número real de participantes, basta rodar de novo com o valor correto.
 
 Os outros scripts (rodar de dentro de `scripts/`):
 

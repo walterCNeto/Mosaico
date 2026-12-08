@@ -25,7 +25,7 @@ Toda pessoa filmada ou fotografada de rosto assina o termo de uso de imagem (`re
 
 1. **A Palavra** — estudo curto do trecho da semana (contexto, autor, tema, um versículo para meditar), em carrossel ou vídeo de 60 s.
 2. **As mãos** — timelapse, close de caligrafia, a página pronta ao lado do texto impresso, o contador de versículos.
-3. **As pessoas** — depoimentos, histórias de membros idosos, famílias escrevendo juntas, o novo batizado que recebe um bloco da reserva.
+3. **As pessoas** — depoimentos, histórias de membros idosos, famílias escrevendo juntas, quem chega à comunidade e recebe um bloco da reserva.
 4. **O bastidor** — escolha do papel e da caneta, a planilha, o encadernador, os erros e as reescritas, o painel sendo montado.
 5. **O convite** — "leia com a gente", desafio da semana, perguntas para pequenos grupos.
 

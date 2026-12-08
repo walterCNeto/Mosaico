@@ -33,7 +33,7 @@ def qr(c, texto, x, y, tam):
 def pagina(c, bloco=None, p=None, tot=None):
     # cabeçalho
     c.setFillColor(CINZA_TXT); c.setFont("Helvetica", 7.5)
-    c.drawString(M_COSTURA, H-12*mm, "MOSAICO 2027  ·  IGREJAS ADVENTISTAS DO BROOKLIN E DE MOEMA")
+    c.drawString(M_COSTURA, H-12*mm, "MOSAICO 2027  ·  IGREJA ADVENTISTA DO BROOKLIN")
     c.setFillColor(black)
     if bloco:
         c.setFont("Times-Bold", 15); c.drawString(M_COSTURA, H-21*mm, f"{bloco['inicio']}  a  {bloco['fim']}")
@@ -53,7 +53,7 @@ def pagina(c, bloco=None, p=None, tot=None):
     c.setLineWidth(.2); c.line(M_COSTURA-4*mm, BASE, M_COSTURA-4*mm, H-TOPO)  # guia da margem de costura
     # rodapé
     c.setFillColor(CINZA_TXT); c.setFont("Helvetica", 7.5)
-    c.drawString(M_COSTURA, 12*mm, "Nome  ____________________________________   ( ) Brooklin  ( ) Moema   Data ___/___/2027   Rubrica _________")
+    c.drawString(M_COSTURA, 12*mm, "Nome  _______________________________________________________   Data ___/___/2027   Rubrica _____________")
     c.drawString(M_COSTURA, 7*mm, "Tinta pigmentada preta 0,5 · sem corretivo · escrever só na frente")
     if bloco:  # carimbo de sequência, usado na digitalização para ordenar as folhas
         c.setFillColor(black); c.setFont("Helvetica-Bold", 11)

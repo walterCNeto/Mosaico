@@ -2,7 +2,7 @@
 
 > Modelo inicial. Revisar com a secretaria da igreja e, se possível, com a assessoria jurídica da associação antes de usar.
 
-Eu, ______________________________, CPF ______________, autorizo as Igrejas Adventistas do Sétimo Dia do Brooklin e de Moema a usar minha imagem, voz e o texto que escrevi no projeto Mosaico 2027, sem fins comerciais, em redes sociais, na página do projeto, em materiais impressos e na edição fac-símile.
+Eu, ______________________________, CPF ______________, autorizo a Igreja Adventista do Sétimo Dia do Brooklin a usar minha imagem, voz e o texto que escrevi no projeto Mosaico 2027, sem fins comerciais, em redes sociais, na página do projeto, em materiais impressos e na edição fac-símile.
 
 Esta autorização é gratuita, vale por prazo indeterminado e pode ser revogada a qualquer momento por pedido escrito, sem efeito sobre o material já publicado.
 

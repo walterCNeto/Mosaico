@@ -21,7 +21,7 @@ A cada mudança no `Code.gs` é preciso criar uma nova versão em Implantar → 
 | Membro entregou as folhas | `status` = `escrito` |
 | Páginas revisadas e digitalizadas | `status` = `concluido` e o link da pasta do Drive em `scan_url` |
 | Liberar um bloco (desistência) | apagar `status`, `nome_publico`, `igreja`, `nome_completo`, `telefone`, `reservado_em` |
-| Dar bloco de reserva a um novo batizado | preencher os campos à mão com `status` = `reservado` |
+| Dar bloco de reserva a quem chegou durante o ano | preencher os campos à mão com `status` = `reservado` |
 
 A página lê a planilha a cada visita, então a peça muda de cor assim que o status vira `concluido`.
 
@@ -29,5 +29,5 @@ A página lê a planilha a cada visita, então a peça muda de cor assim que o s
 
 - O GET público devolve só bloco, status, nome de exibição, igreja e link das digitalizações.
 - Nome completo e WhatsApp ficam só na planilha, visíveis para quem tem acesso a ela.
-- Quem marca "prefiro não mostrar meu nome" aparece como "Membro do Brooklin" ou "Membro de Moema".
+- Quem marca "prefiro não mostrar meu nome" aparece como "Membro da comunidade".
 - A pasta do Drive com as digitalizações precisa estar compartilhada como "qualquer pessoa com o link pode ver".

@@ -5,7 +5,7 @@ Uma entrada por sessão ou marco. Os números alimentam o contador da página.
 ## Modelo
 
 ```
-### AAAA-MM-DD — Igreja (Brooklin | Moema)
+### AAAA-MM-DD — Sessão
 - Presentes:
 - Blocos escritos:
 - Versículos escritos na sessão:

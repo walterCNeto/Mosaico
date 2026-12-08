@@ -6,10 +6,10 @@ Não existe ordem de escrita. Cada membro escolhe e reserva um trecho livre na p
 
 ## Reserva com nome
 
-- Ao clicar numa peça livre, a pessoa preenche nome completo, igreja, WhatsApp, o nome que vai aparecer e o código do Mosaico anunciado no culto.
-- Quem não quer o nome exposto marca "prefiro não mostrar" e aparece como "Membro do Brooklin" ou "Membro de Moema".
+- Ao clicar numa peça livre, a pessoa preenche nome completo, igreja, WhatsApp, o nome que vai aparecer, a igreja ou grupo (opcional) e o código do Mosaico anunciado no culto.
+- Quem não quer o nome exposto marca "prefiro não mostrar" e aparece como "Membro da comunidade".
 - Cada WhatsApp reserva um bloco (ajustável), para ninguém segurar vários trechos.
-- Os blocos de reserva (50) não aparecem para reserva livre e ficam para novos batizados, liberados pela curadoria.
+- Os blocos de reserva (50) não aparecem para reserva livre e ficam para quem chegar à comunidade durante o ano, liberados pela curadoria.
 - Nome completo e WhatsApp ficam só na planilha da curadoria. A página mostra apenas o nome de exibição.
 - Montagem técnica em `backend/LEIAME.md`.
 

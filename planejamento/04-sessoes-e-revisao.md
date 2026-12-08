@@ -2,7 +2,7 @@
 
 ## Sessões
 
-- Um "Sábado do Mosaico" por mês depois do culto, nas duas igrejas, de abril a setembro, além de sessões extras em dias de semana se houver procura.
+- Um "Sábado do Mosaico" por mês depois do culto, de abril a setembro, além de sessões extras em dias de semana se houver procura.
 - Mesas com luz boa, folhas organizadas por bloco e um voluntário de apoio por mesa.
 - As folhas não saem da igreja (exceto nas visitas a acamados).
 - Cada sessão é registrada no `registro/diario.md` e gera material de conteúdo (ver `08-registro-e-conteudo.md`).

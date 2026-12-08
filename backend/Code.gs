@@ -51,9 +51,9 @@ function doPost(e) {
     return json_({ ok: false, erro: 'Código do Mosaico incorreto. Ele é anunciado no culto e na secretaria.' });
   const tel = String(d.telefone || '').replace(/\D/g, '');
   const nome = String(d.nome || '').trim().slice(0, 80);
-  const igreja = d.igreja === 'Moema' ? 'Moema' : d.igreja === 'Brooklin' ? 'Brooklin' : '';
-  if (!nome || tel.length < 10 || !igreja) return json_({ ok: false, erro: 'Preencha nome, igreja e WhatsApp com DDD.' });
-  const publico = d.mostrar ? String(d.nome_publico || nome).trim().slice(0, 40) : (igreja === 'Brooklin' ? 'Membro do Brooklin' : 'Membro de Moema');
+  const igreja = String(d.igreja || '').trim().slice(0, 60);
+  if (!nome || tel.length < 10) return json_({ ok: false, erro: 'Preencha nome e WhatsApp com DDD.' });
+  const publico = d.mostrar ? String(d.nome_publico || nome).trim().slice(0, 40) : 'Membro da comunidade';
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return json_({ ok: false, erro: 'Muita gente reservando agora. Tente de novo em alguns segundos.' });
@@ -70,7 +70,7 @@ function doPost(e) {
     if (LIVRES.indexOf(String(r[h.status] || '').trim().toLowerCase()) < 0)
       return json_({ ok: false, erro: 'Este bloco acabou de ser reservado por outra pessoa. Escolha outro.' });
     if (String(r[h.tipo]) === 'reserva')
-      return json_({ ok: false, erro: 'Este é um bloco de reserva, guardado para novos batizados. Fale com a curadoria.' });
+      return json_({ ok: false, erro: 'Este é um bloco de reserva, guardado para quem chegar à comunidade durante o ano. Fale com a curadoria.' });
     if (usados >= limite)
       return json_({ ok: false, erro: 'Este WhatsApp já tem um bloco reservado. Se precisar trocar, fale com a curadoria.' });
     const set = (col, val) => sh.getRange(linha + 1, h[col] + 1).setValue(val);

@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Escrever a Bíblia inteira à mão, com cada membro batizado das duas igrejas copiando um trecho, e usar a jornada de 2027 para levar a congregação e quem acompanha pelas redes a ler e estudar a Bíblia junto.
+Escrever a Bíblia inteira à mão, com cada membro da comunidade da Igreja Adventista do Brooklin copiando um trecho, e usar a jornada de 2027 para levar a congregação e quem acompanha pelas redes a ler e estudar a Bíblia junto.
 
 ## Números
 

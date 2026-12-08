@@ -13,7 +13,7 @@
 | VII Evangelhos e Atos | Mateus a Atos |
 | VIII Epístolas e Apocalipse | Romanos a Apocalipse |
 
-Os volumes mais grossos (Históricos, Poéticos, Profetas maiores) podem ser desdobrados em dois se passarem de 450 folhas. Encadernação artesanal costurada, capa de couro ou tecido com "Mosaico" gravado. Os originais ficam na igreja, em rodízio entre Brooklin e Moema.
+Os volumes mais grossos (Históricos, Poéticos, Profetas maiores) podem ser desdobrados em dois se passarem de 450 folhas. Encadernação artesanal costurada, capa de couro ou tecido com "Mosaico" gravado. Os originais ficam guardados na Igreja do Brooklin.
 
 ## Fac-símile e versão digital
 
