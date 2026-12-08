@@ -86,35 +86,59 @@
 
   const formulario = () => `
     <p>Este trecho está livre. Reserve para você.</p>
-    <form id="f-res" class="form">
-      <label>Nome completo<input name="nome" required maxlength="80" autocomplete="name"></label>
-      <label>Igreja<select name="igreja" required><option value="">Escolha</option><option>Brooklin</option><option>Moema</option></select></label>
-      <label>WhatsApp com DDD<input name="telefone" required inputmode="tel" placeholder="11 91234-5678"></label>
-      <label>Como seu nome aparece no mosaico<input name="nome_publico" maxlength="40" placeholder="Ex. Maria S."></label>
-      <label class="chk"><input type="checkbox" name="anonimo"> Prefiro não mostrar meu nome</label>
-      <label>Código do Mosaico<input name="codigo" required placeholder="anunciado no culto"></label>
-      <button class="btn" type="submit">Reservar este trecho</button>
-      <p class="rot" id="f-msg"></p>
-      <p class="rot nota">Seu nome completo e o WhatsApp ficam só com a curadoria, para contato sobre as sessões de escrita.</p>
+    <form id="f-res" class="form" novalidate>
+      <label class="campo"><span>Nome completo</span>
+        <input name="nome" required maxlength="80" autocomplete="name"></label>
+      <label class="campo"><span>Igreja</span>
+        <select name="igreja" required><option value="">Escolha</option><option>Brooklin</option><option>Moema</option></select></label>
+      <label class="campo"><span>WhatsApp com DDD</span>
+        <input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16"></label>
+      <label class="campo"><span>Código do Mosaico</span>
+        <input name="codigo" required autocomplete="off" autocapitalize="characters" placeholder="Anunciado no culto"></label>
+      <div class="campo inteiro">
+        <label class="campo"><span>Nome no mosaico</span>
+          <input name="nome_publico" maxlength="40" placeholder="Ex. Maria S."></label>
+        <label class="chk"><input type="checkbox" name="anonimo"> Prefiro não mostrar meu nome</label>
+      </div>
+      <div class="previa"><i></i><span>Sua peça vai aparecer como <b id="f-prev">—</b></span></div>
+      <div class="rodape">
+        <button class="btn" type="submit">Reservar este trecho</button>
+        <p id="f-msg" role="status"></p>
+      </div>
+      <small class="campo inteiro" style="color:var(--suave)">Nome completo e WhatsApp ficam só com a curadoria, para contato sobre as sessões de escrita.</small>
     </form>`;
 
   function ligarFormulario(b) {
-    const f = $("f-res"), msg = $("f-msg");
-    f.nome.addEventListener("input", () => {
-      if (f.nome_publico.dataset.mexido) return;
-      const p = f.nome.value.trim().split(/\s+/); f.nome_publico.value = p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0] || "";
+    const f = $("f-res"), msg = $("f-msg"), prev = $("f-prev");
+    const iniciais = v => { const p = v.trim().split(/\s+/).filter(Boolean); return p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0] || ""; };
+    const atualizar = () => {
+      const anon = f.anonimo.checked; f.nome_publico.disabled = anon;
+      const ig = f.igreja.value;
+      prev.textContent = anon ? (ig === "Moema" ? "Membro de Moema" : ig === "Brooklin" ? "Membro do Brooklin" : "Membro da igreja")
+                              : (f.nome_publico.value.trim() || "—");
+    };
+    f.nome.addEventListener("input", () => { if (!f.nome_publico.dataset.mexido) f.nome_publico.value = iniciais(f.nome.value); atualizar(); });
+    f.nome_publico.addEventListener("input", () => { f.nome_publico.dataset.mexido = 1; atualizar(); });
+    f.anonimo.addEventListener("change", atualizar); f.igreja.addEventListener("change", atualizar);
+    f.telefone.addEventListener("input", () => {
+      const d = f.telefone.value.replace(/\D/g, "").slice(0, 11);
+      f.telefone.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
     });
-    f.nome_publico.addEventListener("input", () => f.nome_publico.dataset.mexido = 1);
     f.addEventListener("submit", async ev => {
-      ev.preventDefault(); msg.textContent = "Reservando…"; f.querySelector("button").disabled = true;
+      ev.preventDefault(); msg.className = "";
+      const falta = !f.nome.value.trim() ? f.nome : !f.igreja.value ? f.igreja
+        : f.telefone.value.replace(/\D/g, "").length < 10 ? f.telefone : !f.codigo.value.trim() ? f.codigo : null;
+      if (falta) { msg.className = "erro"; msg.textContent = "Preencha os campos que faltam."; falta.focus(); return; }
+      msg.textContent = "Reservando…"; f.querySelector("button").disabled = true;
       const d = { bloco: b.b, nome: f.nome.value, igreja: f.igreja.value, telefone: f.telefone.value,
                   nome_publico: f.nome_publico.value, mostrar: !f.anonimo.checked, codigo: f.codigo.value };
       try {
         const r = await fetch(API, { method: "POST", body: JSON.stringify(d) }).then(r => r.json());
         if (!r.ok) throw new Error(r.erro || "Não foi possível reservar.");
         b.s = "reservado"; b.nome = r.n; b.ig = r.ig; pintar(); abrir(b.b - 1);
-      } catch (e) { msg.textContent = e.message; f.querySelector("button").disabled = false; }
+      } catch (e) { msg.className = "erro"; msg.textContent = e.message; f.querySelector("button").disabled = false; }
     });
+    atualizar();
   }
 
   function buscar() {
