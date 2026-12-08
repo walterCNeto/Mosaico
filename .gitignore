@@ -5,3 +5,5 @@ midia/
 *.heic
 *.raw
 __pycache__/
+
+*.log
