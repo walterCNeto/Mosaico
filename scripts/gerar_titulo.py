@@ -19,9 +19,10 @@ DOURADOS = ["#e0b13a", "#f0c75e", "#d4a017", "#f2d27a"]
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--texto", default="MOSAICO")
-    ap.add_argument("--espaco", type=float, default=0.16, help="espaço entre letras, em fração da altura")
-    ap.add_argument("--peca", type=float, default=13, help="tamanho médio das peças, em pixels")
+    ap.add_argument("--espaco", type=float, default=0.15, help="espaço entre letras, em fração da altura")
+    ap.add_argument("--peca", type=float, default=15, help="tamanho médio das peças, em pixels")
     ap.add_argument("--semente", type=int, default=7)
+    ap.add_argument("--engrossar", type=int, default=11, help="quanto engrossar o traço das letras, em pixels")
     a = ap.parse_args()
     rnd = random.Random(a.semente)
     fonte = ImageFont.truetype(str(RAIZ / "scripts/fontes/JosefinSans-Bold.ttf"), 260)
@@ -30,11 +31,15 @@ def main():
     larg = [fonte.getbbox(c)[2] - fonte.getbbox(c)[0] for c in a.texto]
     esp = int(260 * a.espaco)
     W = sum(larg) + esp * (len(a.texto) - 1) + 40
-    img = Image.new("L", (W, 320), 0); d = ImageDraw.Draw(img); x = 20
+    img = Image.new("L", (W + 80, 380), 0); d = ImageDraw.Draw(img); x = 20
     for c, w in zip(a.texto, larg):
-        d.text((x - fonte.getbbox(c)[0], 20), c, font=fonte, fill=255); x += w + esp
-    m = np.array(img); ys, xs = np.where(m > 127)
-    m = m[ys.min() - 6: ys.max() + 7, xs.min() - 6: xs.max() + 7]; H, W = m.shape
+        d.text((x - fonte.getbbox(c)[0] + 40, 50), c, font=fonte, fill=255); x += w + esp
+    m = np.array(img)
+    if a.engrossar > 0:  # letras mais encorpadas: dilata o traço com um disco
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * a.engrossar + 1, 2 * a.engrossar + 1))
+        m = cv2.dilate(m, k)
+    ys, xs = np.where(m > 127)
+    m = m[max(ys.min() - 6, 0): ys.max() + 7, max(xs.min() - 6, 0): xs.max() + 7]; H, W = m.shape
 
     # contorno das letras como polígonos (com os vãos do O e do A)
     conts, hier = cv2.findContours((m > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
