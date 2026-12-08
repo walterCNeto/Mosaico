@@ -1,4 +1,4 @@
-﻿// Mosaico 2027 — mapa interativo, reservas e revelação
+// Mosaico 2027 — mapa interativo, reservas e revelação
 (() => {
   const CFG = window.MOSAICO || {};
   const API = CFG.API_URL || "";
@@ -35,7 +35,7 @@
     const total = blocos.reduce((s, b) => s + b.n, 0), pct = vers / total * 100;
     $("escritos").textContent = fmt(vers);
     $("total").textContent = fmt(total);
-    $("pct").textContent = Math.floor(pct) + "%";
+    $("pct").textContent = Math.floor(pct) + "%";  // arredonda para baixo, 100% só quando tudo estiver concluído
     $("barra").style.width = pct + "%";
     $("c-livre").textContent = cont.livre; $("c-res").textContent = cont.reservado;
     $("c-esc").textContent = cont.escrito; $("c-conc").textContent = cont.concluido;
@@ -73,8 +73,11 @@
     } else if (e === "livre") {
       corpo.innerHTML = API ? formulario() : `<p>Este trecho está livre. As reservas abrem no culto de lançamento.</p>`;
     } else if (e === "concluido") {
+      const id = (String(b.scan || "").match(/\/d\/([\w-]{20,})/) || String(b.scan || "").match(/[?&]id=([\w-]{20,})/) || [])[1];
       corpo.innerHTML = `<p>Trecho concluído. Esta peça já está no mosaico.</p>` +
-        (b.scan ? `<div class="acoes"><a class="btn" href="${esc(b.scan)}" target="_blank" rel="noopener">Ver as páginas</a></div>` : "");
+        (id ? `<div class="paginas"><iframe src="https://drive.google.com/file/d/${id}/preview" title="Páginas manuscritas do bloco ${b.b}" loading="lazy" allow="autoplay"></iframe></div>
+               <div class="acoes"><a class="btn sec" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Abrir em tela cheia</a></div>`
+            : b.scan ? `<div class="acoes"><a class="btn" href="${esc(b.scan)}" target="_blank" rel="noopener">Ver as páginas</a></div>` : "");
     } else {
       const txt = e === "escrito" ? "Trecho escrito, aguardando a curadoria."
         : b.recem ? "Pronto, o trecho é seu. Baixe as folhas, imprima e leve para a sessão de escrita." : "Este trecho já está reservado.";
