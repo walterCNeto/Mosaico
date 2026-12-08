@@ -1,4 +1,4 @@
-// Mosaico 2027 — mapa interativo, reservas e revelação
+﻿// Mosaico 2027 — mapa interativo, reservas e revelação
 (() => {
   const CFG = window.MOSAICO || {};
   const API = CFG.API_URL || "";
@@ -95,7 +95,7 @@
         <input name="igreja" maxlength="60" autocomplete="off" placeholder="Opcional"></label>
       <label class="campo"><span>WhatsApp com DDD</span>
         <input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16"></label>
-      <label class="campo"><span>Senha do Mosaico</span>
+      <label class="campo"><span>Senha</span>
         <input name="codigo" required autocomplete="off" autocapitalize="characters">
         <small>Divulgada no culto e no grupo da igreja</small></label>
       <div class="rodape">
@@ -115,7 +115,7 @@
       ev.preventDefault(); msg.className = "";
       const falta = !f.nome.value.trim() ? f.nome
         : f.telefone.value.replace(/\D/g, "").length < 10 ? f.telefone : !f.codigo.value.trim() ? f.codigo : null;
-      if (falta) { msg.className = "erro"; msg.textContent = falta === f.codigo ? "Digite a senha do Mosaico." : "Preencha os campos que faltam."; falta.focus(); return; }
+      if (falta) { msg.className = "erro"; msg.textContent = falta === f.codigo ? "Digite a senha." : "Preencha os campos que faltam."; falta.focus(); return; }
       msg.textContent = "Reservando…"; f.querySelector("button").disabled = true;
       const d = { bloco: b.b, nome: f.nome.value, igreja: f.igreja.value, telefone: f.telefone.value,
                   codigo: f.codigo.value };

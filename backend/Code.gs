@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Mosaico 2027 — backend de reservas (Google Apps Script ligado a uma Planilha Google).
  *
  * A planilha tem uma aba "blocos" com as colunas abaixo (a função configurar() cria o que faltar).
@@ -48,7 +48,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, erro: 'Pedido inválido.' }); }
   const p = PropertiesService.getScriptProperties();
   if (String(d.codigo || '').trim().toUpperCase() !== String(p.getProperty('CODIGO')).toUpperCase())
-    return json_({ ok: false, erro: 'Senha do Mosaico incorreta. Ela é divulgada no culto e no grupo da igreja.' });
+    return json_({ ok: false, erro: 'Senha incorreta. Ela é divulgada no culto e no grupo da igreja.' });
   const tel = String(d.telefone || '').replace(/\D/g, '');
   const nome = String(d.nome || '').trim().slice(0, 80);
   const igreja = String(d.igreja || '').trim().slice(0, 60);
