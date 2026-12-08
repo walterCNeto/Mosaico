@@ -1,4 +1,4 @@
-// Mosaico 2027 — mapa interativo, reservas e revelação
+﻿// Mosaico 2027 — mapa interativo, reservas e revelação
 (() => {
   const CFG = window.MOSAICO || {};
   const API = CFG.API_URL || "";
@@ -35,7 +35,7 @@
     const total = blocos.reduce((s, b) => s + b.n, 0), pct = vers / total * 100;
     $("escritos").textContent = fmt(vers);
     $("total").textContent = fmt(total);
-    $("pct").textContent = pct.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + "%";
+    $("pct").textContent = Math.floor(pct) + "%";
     $("barra").style.width = pct + "%";
     $("c-livre").textContent = cont.livre; $("c-res").textContent = cont.reservado;
     $("c-esc").textContent = cont.escrito; $("c-conc").textContent = cont.concluido;
