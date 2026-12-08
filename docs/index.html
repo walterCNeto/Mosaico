@@ -6,23 +6,28 @@
 <title>Mosaico 2027 — A Bíblia escrita à mão</title>
 <meta name="description" content="A Bíblia inteira escrita à mão pelos membros da comunidade da Igreja Adventista do Brooklin em 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
 <style>
-  :root{--papel:#f7f3ea;--tinta:#1d1b18;--suave:#6b655b;--linha:#ddd5c4;--ouro:#9a7b3f}
+  :root{--azul:#0c296d;--azul2:#2f56a3;--celeste:#98b3e2;--papel:#f3f6fb;--tinta:#0f1d3a;--suave:#5a6684;--linha:#d6deed;--ouro:#c9952b}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--papel);color:var(--tinta);font:16px/1.65 Inter,system-ui,sans-serif}
   main{max-width:1040px;margin:0 auto;padding:0 24px}
-  header{padding:88px 0 56px;text-align:center;border-bottom:1px solid var(--linha)}
-  .selo{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ouro)}
-  h1{font:600 clamp(56px,11vw,112px)/1 "Cormorant Garamond",serif;margin:16px 0 8px}
-  .sub{font:italic 500 24px/1.4 "Cormorant Garamond",serif;color:var(--suave)}
+  section:first-of-type{padding-top:48px}
+  header{background:var(--azul);color:#fff;text-align:center;padding:56px 24px 52px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--azul2),var(--celeste),var(--ouro),var(--celeste),var(--azul2))}
+  header .logo{width:96px;height:96px;border-radius:14px;display:block;margin:0 auto 18px;box-shadow:0 0 0 1px rgba(152,179,226,.35)}
+  .selo{letter-spacing:.32em;text-transform:uppercase;font:600 12px "Josefin Sans",sans-serif;color:var(--celeste)}
+  h1{font:700 clamp(60px,12vw,120px)/1 "Josefin Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:14px 0 6px;color:#fff}
+  h2{color:var(--azul)}
+  .sub{font:italic 500 24px/1.4 "Cormorant Garamond",Georgia,serif;color:#dbe5f7}
   section{padding:56px 0;border-bottom:1px solid var(--linha)}
-  h2{font:600 34px/1.2 "Cormorant Garamond",serif;margin-bottom:16px}
+  h2{font:600 34px/1.2 "Josefin Sans",sans-serif;margin-bottom:16px}
   p{max-width:64ch;margin-bottom:12px}
   .rot{font-size:13px;color:var(--suave)}
   .contador{display:flex;gap:40px;flex-wrap:wrap;margin:24px 0}
-  .num{font:600 48px/1 "Cormorant Garamond",serif}
-  .barra{height:6px;background:#e8e1d2;border-radius:3px;overflow:hidden}
+  .num{font:700 46px/1 "Josefin Sans",sans-serif;color:var(--azul)}
+  .barra{height:6px;background:#e3e9f4;border-radius:3px;overflow:hidden}
   .barra i{display:block;height:100%;background:var(--ouro);width:0;transition:width 1s}
   #mosaico{width:100%;height:auto;display:block;margin-top:20px;border-radius:6px;background:var(--papel)}
   #mosaico polygon{stroke:var(--papel);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .8s,filter .2s}
@@ -34,11 +39,11 @@
   #dica{min-height:24px;font-size:14px;color:var(--suave);margin-top:10px}
   .busca{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
   .busca input{font:inherit;padding:9px 12px;border:1px solid var(--linha);border-radius:4px;width:260px;background:#fff}
-  .btn{display:inline-block;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:4px;background:var(--tinta);color:var(--papel);text-decoration:none;border:0;cursor:pointer}
+  .btn{display:inline-block;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:4px;background:var(--azul);color:#fff;text-decoration:none;border:0;cursor:pointer}
   .btn:disabled{opacity:.5}
-  .btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+  .btn.sec{background:transparent;color:var(--azul);border:1px solid var(--azul)}
   #painel{display:none;background:#fff;border:1px solid var(--linha);padding:24px;border-radius:6px;margin-top:16px}
-  #painel .trecho{font:600 28px/1.2 "Cormorant Garamond",serif;margin:4px 0 6px}
+  #painel .trecho{font:600 28px/1.2 "Josefin Sans",sans-serif;margin:4px 0 6px}
   #p-corpo{margin-top:14px}
   .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   .nota{margin-top:12px;max-width:none}
@@ -61,14 +66,14 @@
   #f-msg.erro{color:#a23b2a}
   @media (max-width:640px){.form{grid-template-columns:1fr}}
   .trecho,.num,h1,h2{font-variant-numeric:lining-nums}
-  .semana{background:#fff;border:1px solid var(--linha);padding:28px;border-radius:6px;margin-top:16px}
-  .semana .trecho{font:600 30px/1.2 "Cormorant Garamond",serif}
+  .semana{background:#fff;border:1px solid var(--linha);border-top:4px solid var(--azul);padding:28px;border-radius:6px;margin-top:16px}
+  .semana .trecho{font:600 30px/1.2 "Josefin Sans",sans-serif}
   table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
   td{padding:10px 0;border-bottom:1px solid var(--linha);vertical-align:top}
   td:first-child{width:190px;color:var(--suave)}
   footer{padding:48px 0 80px;text-align:center;color:var(--suave);font-size:13px}
   footer p{margin-left:auto;margin-right:auto}
-  .verso{font:italic 500 22px/1.5 "Cormorant Garamond",serif;max-width:50ch;margin:0 auto 16px;color:var(--tinta)}
+  .verso{font:italic 500 24px/1.5 "Cormorant Garamond",Georgia,serif;max-width:50ch;margin:0 auto 16px;color:var(--tinta)}
   .versao{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-left:4px solid var(--ouro);border-radius:6px;padding:16px 18px;margin:20px 0 8px;max-width:720px}
   .versao b{font-weight:500}
   .versao a,.caps a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
@@ -76,11 +81,11 @@
   .caps span{color:var(--suave)}
   .paginas{margin-top:14px;background:var(--papel);border:1px solid var(--linha);border-radius:6px;overflow:hidden;max-width:620px}
   .paginas iframe{display:block;width:100%;aspect-ratio:210/297;border:0;background:#fff}
-  .btn.perigo{background:#a23b2a}
-  .adm-box{margin-top:18px;padding:14px 16px;border:1px dashed #a23b2a;border-radius:6px;background:#fbf4f2}
+  .btn.perigo{background:#071a47}
+  .adm-box{margin-top:18px;padding:14px 16px;border:1px dashed var(--azul2);border-left:4px solid var(--azul);border-radius:6px;background:#eaf0fa}
   .adm-box p{margin:4px 0 10px}
-  #adm-bar{position:sticky;top:0;z-index:5;background:#a23b2a;color:#fff;font-size:13px;padding:8px 24px;display:flex;gap:16px;align-items:center;justify-content:center}
-  #adm-bar button{font:inherit;color:#fff;background:transparent;border:1px solid #fff;border-radius:4px;padding:2px 10px;cursor:pointer}
+  #adm-bar{position:sticky;top:0;z-index:5;background:#071a47;border-bottom:2px solid var(--celeste);color:#dbe5f7;font-size:13px;padding:8px 24px;display:flex;gap:16px;align-items:center;justify-content:center}
+  #adm-bar button{font:inherit;color:#fff;background:transparent;border:1px solid var(--celeste);border-radius:4px;padding:2px 10px;cursor:pointer}
   #adm-form{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
   #adm-form input{font:inherit;padding:7px 10px;border:1px solid var(--linha);border-radius:4px}
   .adm-link{color:var(--suave);font-size:12px}
@@ -89,12 +94,13 @@
 </head>
 <body>
 <div id="adm-bar" hidden>Modo curadoria · <span id="adm-n">0</span> reservas com dados · <button type="button" id="adm-sair">Sair</button></div>
+<header>
+  <img class="logo" src="img/logo-brooklin.jpg" alt="Adventistas Brooklin">
+  <div class="selo">Igreja Adventista do Brooklin</div>
+  <h1>Mosaico</h1>
+  <div class="sub">A Bíblia inteira, escrita à mão por cada membro, em 2027</div>
+</header>
 <main>
-  <header>
-    <div class="selo">Igreja Adventista do Brooklin</div>
-    <h1>Mosaico</h1>
-    <div class="sub">A Bíblia inteira, escrita à mão por cada membro, em 2027</div>
-  </header>
 
   <section>
     <h2>O projeto</h2>
@@ -123,10 +129,10 @@
     <svg id="mosaico" role="img" aria-label="Mosaico com uma peça para cada trecho da Bíblia"></svg>
     <div id="dica">Passe o cursor ou toque numa peça.</div>
     <div class="leg">
-      <span><b style="background:#e8e1d2"></b>livre (<span id="c-livre">0</span>)</span>
-      <span><b style="background:#d6d0c4"></b>reservado (<span id="c-res">0</span>)</span>
-      <span><b style="background:#a9a294"></b>escrito, com a curadoria (<span id="c-esc">0</span>)</span>
-      <span><b style="background:linear-gradient(135deg,#2d5a87 50%,#d4a017 50%)"></b>concluído (<span id="c-conc">0</span>)</span>
+      <span><b style="background:#e8eaee"></b>livre (<span id="c-livre">0</span>)</span>
+      <span><b style="background:#c9cdd4"></b>reservado (<span id="c-res">0</span>)</span>
+      <span><b style="background:#9298a3"></b>escrito, com a curadoria (<span id="c-esc">0</span>)</span>
+      <span><b style="background:linear-gradient(135deg,#1d4289 50%,#d4a017 50%)"></b>concluído (<span id="c-conc">0</span>)</span>
     </div>
     <div id="painel">
       <div class="rot" id="p-rot"></div>
