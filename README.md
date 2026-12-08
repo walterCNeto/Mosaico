@@ -46,6 +46,7 @@ python gerar_folhas.py --modelo   # folha padrão em branco (A4)
 python gerar_folhas.py --bloco 1  # folhas de um bloco com cabeçalho e QR
 python gerar_folhas.py --todos --saida docs/folhas  # PDFs de todos os blocos para a página
 python gerar_mosaico.py           # desenho do mosaico (peças e revelação)
+python curadoria.py PASTA_DO_SCANNER --saida PASTA_NO_DRIVE   # curadoria (ver planejamento/11-curadoria.md)
 ```
 
 As reservas e o status de cada bloco vivem na planilha da curadoria (ver `backend/LEIAME.md`), e a página lê a planilha a cada visita.

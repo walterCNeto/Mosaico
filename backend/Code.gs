@@ -77,3 +77,69 @@ function doPost(e) {
     return json_({ ok: true, bloco: Number(d.bloco) });
   } finally { lock.releaseLock(); }
 }
+
+/* ===================== Curadoria automática =====================
+ * O script curadoria.py gera um PDF por bloco (ex. 126-JUI-020-001.pdf) e um relatorio.csv.
+ * Se essa pasta estiver no Google Drive (Google Drive para computador), esta função:
+ *   - para cada PDF pronto, compartilha como "qualquer pessoa com o link pode ver",
+ *     cola o link em scan_url e marca o bloco como concluido;
+ *   - para cada bloco que aparece no relatório ainda sem PDF (folhas faltando), marca como escrito.
+ * Propriedade do script necessária: PASTA_DIGITALIZACOES = ID da pasta no Drive
+ * (o trecho do endereço da pasta depois de /folders/).
+ */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Mosaico')
+    .addItem('Sincronizar digitalizações agora', 'sincronizarDigitalizacoes')
+    .addItem('Ativar sincronização a cada hora', 'ativarSincronizacao')
+    .addToUi();
+}
+
+function ativarSincronizacao() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'sincronizarDigitalizacoes')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('sincronizarDigitalizacoes').timeBased().everyHours(1).create();
+  aviso_('Sincronização automática ativada, a cada hora.');
+}
+
+function sincronizarDigitalizacoes() {
+  const id = PropertiesService.getScriptProperties().getProperty('PASTA_DIGITALIZACOES');
+  if (!id) return aviso_('Defina a propriedade PASTA_DIGITALIZACOES com o ID da pasta do Drive.');
+  const pasta = DriveApp.getFolderById(id);
+  const { sh, v, h } = tabela_();
+  const linhaDe = {};
+  for (let i = 1; i < v.length; i++) linhaDe[Number(v[i][h.bloco])] = i;
+  const set = (i, col, val) => { sh.getRange(i + 1, h[col] + 1).setValue(val); v[i][h[col]] = val; };
+  let concluidos = 0, escritos = 0;
+
+  // 1. PDFs prontos -> concluido
+  const arquivos = pasta.getFiles();
+  while (arquivos.hasNext()) {
+    const f = arquivos.next(), m = f.getName().match(/^(\d{3})-[A-Z0-9]{3}-\d{3}-\d{3}\.pdf$/);
+    if (!m) continue;
+    const i = linhaDe[Number(m[1])]; if (i === undefined) continue;
+    const url = f.getUrl();
+    if (v[i][h.scan_url] === url && String(v[i][h.status]).toLowerCase() === 'concluido') continue;
+    try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+    set(i, 'scan_url', url); set(i, 'status', 'concluido'); concluidos++;
+  }
+
+  // 2. relatório -> escrito (blocos recebidos que ainda não têm PDF)
+  const rel = pasta.getFilesByName('relatorio.csv');
+  if (rel.hasNext()) {
+    const txt = rel.next().getBlob().getDataAsString('UTF-8').replace(/^﻿/, '');
+    const linhas = Utilities.parseCsv(txt, ';'), cab = linhas.shift();
+    const cb = cab.indexOf('bloco'), cs = cab.indexOf('situacao');
+    linhas.forEach(r => {
+      const i = linhaDe[Number(r[cb])]; if (i === undefined || r[cs] === 'ok') return;
+      const st = String(v[i][h.status] || '').trim().toLowerCase();
+      if (st === 'concluido' || st === 'escrito') return;
+      set(i, 'status', 'escrito'); escritos++;
+    });
+  }
+  aviso_(`Sincronização feita. ${concluidos} blocos concluídos e ${escritos} marcados como escritos.`);
+}
+
+function aviso_(msg) {
+  try { SpreadsheetApp.getActive().toast(msg, 'Mosaico', 8); } catch (e) {}
+  console.log(msg);
+}
