@@ -11,7 +11,7 @@ Cada membro recebe um trecho contínuo de cerca de 57 versículos, escreve em um
 | Versículos | 31.102 |
 | Capítulos | 1.189 |
 | Membros (estimativa preliminar) | 500 |
-| Blocos de reserva | 50 |
+| Blocos totais | 550 (50 a mais que os membros, todos livres) |
 | Média por bloco | 56,549 versículos |
 | Cortes no fim de capítulo | 86,703% |
 | Tempo de escrita por pessoa | 2 a 3 horas |

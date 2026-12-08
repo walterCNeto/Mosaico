@@ -1,5 +1,5 @@
 Versículos: 31102
-Blocos: 550 (500 membros + 50 reserva)
+Blocos: 550 (500 membros + 50 de folga, todos livres)
 Média por bloco: 56.549
 Mínimo: 30  Máximo: 84
 Cortes no fim de capítulo: 476 de 549 (86.703%)

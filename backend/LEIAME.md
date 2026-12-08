@@ -21,7 +21,7 @@ A cada mudança no `Code.gs` é preciso criar uma nova versão em Implantar → 
 | Membro entregou as folhas | `status` = `escrito` |
 | Páginas revisadas e digitalizadas | `status` = `concluido` e o link da pasta do Drive em `scan_url` |
 | Liberar um bloco (desistência) | apagar `status`, `nome_publico`, `igreja`, `nome_completo`, `telefone`, `reservado_em` |
-| Dar bloco de reserva a quem chegou durante o ano | preencher os campos à mão com `status` = `reservado` |
+| Reservar para quem não usa internet | preencher os campos à mão com `status` = `reservado` |
 
 A página lê a planilha a cada visita, então a peça muda de cor assim que o status vira `concluido`.
 

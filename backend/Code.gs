@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Mosaico 2027 — backend de reservas (Google Apps Script ligado a uma Planilha Google).
  *
  * A planilha tem uma aba "blocos" com as colunas abaixo (a função configurar() cria o que faltar).
@@ -69,8 +69,6 @@ function doPost(e) {
     const r = v[linha];
     if (LIVRES.indexOf(String(r[h.status] || '').trim().toLowerCase()) < 0)
       return json_({ ok: false, erro: 'Este bloco acabou de ser reservado por outra pessoa. Escolha outro.' });
-    if (String(r[h.tipo]) === 'reserva')
-      return json_({ ok: false, erro: 'Este é um bloco de reserva, guardado para quem chegar à comunidade durante o ano. Fale com a curadoria.' });
     if (usados >= limite)
       return json_({ ok: false, erro: 'Este WhatsApp já tem um bloco reservado. Se precisar trocar, fale com a curadoria.' });
     const set = (col, val) => sh.getRange(linha + 1, h[col] + 1).setValue(val);

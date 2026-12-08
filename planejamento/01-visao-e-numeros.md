@@ -12,7 +12,7 @@ Escrever a Bíblia inteira à mão, com cada membro da comunidade da Igreja Adve
 | Capítulos | 1.189 |
 | Versículos | 31.102 |
 | Membros (preliminar) | 500 |
-| Blocos totais (com 10% de reserva) | 550 |
+| Blocos totais (10% a mais que os membros, todos livres) | 550 |
 | Média por bloco | 56,549 versículos |
 | Menor e maior bloco | 30 e 84 versículos |
 | Folhas manuscritas por pessoa | 5 a 7 (29 linhas, cerca de 10 versículos por folha) |

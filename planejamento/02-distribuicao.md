@@ -4,7 +4,7 @@
 
 - Cada membro recebe um bloco contínuo, cortado no fim de um capítulo sempre que possível (86,703% dos cortes no cenário de 500 membros).
 - Capítulos longos são divididos entre pessoas (o Salmo 119 fica com duas ou três).
-- 50 blocos de reserva ficam espalhados pela Bíblia, para batismos de 2027, desistências e mudanças.
+- São 550 blocos para cerca de 500 pessoas, todos livres. A folga cobre quem chegar durante o ano e quem quiser escrever um segundo trecho no fim.
 - O arquivo `dados/distribuicao.csv` tem uma linha por bloco, com código, volume, início, fim, quantidade de versículos e colunas para membro, igreja e status.
 
 ## Atribuição

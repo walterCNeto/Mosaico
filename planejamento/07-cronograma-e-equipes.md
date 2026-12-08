@@ -8,7 +8,7 @@
 | Fev | Cadastro dos membros, geração dos blocos, impressão das folhas, teaser nas redes |
 | Mar | Culto de lançamento com sorteio |
 | Abr a set | Sessões mensais de escrita e revisão contínua |
-| Out | Pendências, reescritas e blocos de reserva para quem chegou durante o ano |
+| Out | Pendências, reescritas e blocos ainda livres |
 | Nov | Digitalização e encadernação (4 a 6 semanas) |
 | Dez | Painel-mosaico e culto de dedicação perto do Natal |
 

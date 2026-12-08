@@ -9,7 +9,7 @@ Não existe ordem de escrita. Cada membro escolhe e reserva um trecho livre na p
 - Ao clicar numa peça livre, a pessoa preenche nome completo, WhatsApp, igreja ou grupo (opcional) e a senha do Mosaico divulgada no culto e no grupo da igreja.
 - A página não mostra nomes. Cada peça aparece só com o status (livre, reservado, escrito, concluído). Quem é o dono de cada trecho fica na planilha da curadoria.
 - Cada WhatsApp reserva um bloco (ajustável), para ninguém segurar vários trechos.
-- Os blocos de reserva (50) não aparecem para reserva livre e ficam para quem chegar à comunidade durante o ano, liberados pela curadoria.
+- Os 550 blocos ficam livres para todos. Como são cerca de 500 pessoas, sobram uns 50 para quem chegar durante o ano. Se sobrarem blocos em outubro, a curadoria pode oferecê-los como segundo trecho.
 - Montagem técnica em `backend/LEIAME.md`.
 
 ## Estados de cada peça
@@ -36,4 +36,4 @@ A comissão vê o mosaico completo em `waltercneto.github.io/Mosaico/?previa=1`.
 
 ## Se o número de membros mudar
 
-Rodar de novo, nesta ordem, `distribuir.py --membros N`, `gerar_mosaico.py`, `gerar_folhas.py --todos --saida docs/folhas` e `exportar_site.py`, e reimportar o CSV na planilha **antes** de abrir as reservas. Depois que as reservas abrirem, a distribuição não muda mais. Novos batizados entram pelos blocos de reserva.
+Rodar de novo, nesta ordem, `distribuir.py --membros N`, `gerar_mosaico.py`, `gerar_folhas.py --todos --saida docs/folhas` e `exportar_site.py`, e reimportar o CSV na planilha **antes** de abrir as reservas. Depois que as reservas abrirem, a distribuição não muda mais. Quem chegar depois escolhe um dos blocos que ainda estiverem livres.

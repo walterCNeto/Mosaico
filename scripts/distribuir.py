@@ -48,7 +48,7 @@ def ref(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--membros", type=int, default=500)
-    ap.add_argument("--reserva", type=float, default=0.10)
+    ap.add_argument("--reserva", type=float, default=0.10, help="blocos a mais que o número de membros, todos livres")
     ap.add_argument("--tolerancia", type=int, default=15, help="versículos de folga para cortar no fim de capítulo")
     ap.add_argument("--semente", type=int, default=2027)
     a = ap.parse_args()
@@ -65,7 +65,7 @@ def main():
         cortes.append(min(cands, key=lambda j: abs(j - ideal)) if cands else max(ideal, cortes[-1] + 1))
     cortes.append(total)
 
-    # blocos de reserva espalhados pela Bíblia (1 a cada ~1/reserva blocos)
+    # blocos a mais que os membros (folga), todos livres
     nres = nblocos - a.membros
     passo = nblocos / nres if nres else 0
     reserva = {round(passo * k + passo / 2) for k in range(nres)} if nres else set()
@@ -81,10 +81,10 @@ def main():
             n = cortes[b+1] - cortes[b]; tamanhos.append(n)
             cod = f"{LIVROS[ini[0]-1][0]}-{ini[1]:03d}-{ini[2]:03d}"
             w.writerow([b+1, cod, volume(ini[0]), ref(ini), ref(fim), n,
-                        "reserva" if b in reserva else "membro", "", "", "a atribuir"])
+                        "membro", "", "", "a atribuir"])
 
     alinhados = sum(1 for c in cortes[1:-1] if c in inicios_cap)
-    resumo = (f"Versículos: {total}\nBlocos: {nblocos} ({a.membros} membros + {nres} reserva)\n"
+    resumo = (f"Versículos: {total}\nBlocos: {nblocos} ({a.membros} membros + {nres} de folga, todos livres)\n"
               f"Média por bloco: {total/nblocos:.3f}\nMínimo: {min(tamanhos)}  Máximo: {max(tamanhos)}\n"
               f"Cortes no fim de capítulo: {alinhados} de {len(cortes)-2} ({alinhados/(len(cortes)-2):.3%})\n")
     (out / "resumo.txt").write_text(resumo, encoding="utf-8")
