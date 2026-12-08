@@ -46,6 +46,7 @@ function doGet() {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, erro: 'Pedido inválido.' }); }
+  if (d.acao) return curadoria_(d);
   const p = PropertiesService.getScriptProperties();
   if (String(d.codigo || '').trim().toUpperCase() !== String(p.getProperty('CODIGO')).toUpperCase())
     return json_({ ok: false, erro: 'Senha incorreta. Ela é divulgada no culto e no grupo da igreja.' });
@@ -114,7 +115,9 @@ function sincronizarDigitalizacoes() {
   // 1. PDFs prontos -> concluido
   const arquivos = pasta.getFiles();
   while (arquivos.hasNext()) {
-    const f = arquivos.next(), m = f.getName().match(/^(\d{3})-[A-Z0-9]{3}-\d{3}-\d{3}\.pdf$/);
+    const f = arquivos.next();
+    if (f.isTrashed()) continue;
+    const m = f.getName().match(/^(\d{3})-[A-Z0-9]{3}-\d{3}-\d{3}\.pdf$/);
     if (!m) continue;
     const i = linhaDe[Number(m[1])]; if (i === undefined) continue;
     const url = f.getUrl();
@@ -132,7 +135,7 @@ function sincronizarDigitalizacoes() {
     linhas.forEach(r => {
       const i = linhaDe[Number(r[cb])]; if (i === undefined || r[cs] === 'ok') return;
       const st = String(v[i][h.status] || '').trim().toLowerCase();
-      if (st === 'concluido' || st === 'escrito') return;
+      if (st !== 'reservado') return;  // bloco liberado ou já tratado não volta
       set(i, 'status', 'escrito'); escritos++;
     });
   }
@@ -142,4 +145,52 @@ function sincronizarDigitalizacoes() {
 function aviso_(msg) {
   try { SpreadsheetApp.getActive().toast(msg, 'Mosaico', 8); } catch (e) {}
   console.log(msg);
+}
+
+
+/* ===================== Área da curadoria (site) =====================
+ * Propriedade do script necessária: SENHA_ADMIN (diferente da senha dos membros).
+ * Ações: entrar (devolve as reservas com nome e WhatsApp) e liberar (volta o bloco para livre
+ * e manda para a lixeira do Drive o PDF e as imagens dele, para a sincronização não o concluir de novo).
+ */
+function curadoria_(d) {
+  const senha = PropertiesService.getScriptProperties().getProperty('SENHA_ADMIN');
+  if (!senha || String(d.senha_admin || '') !== senha) return json_({ ok: false, erro: 'Senha da curadoria incorreta.' });
+  if (d.acao === 'entrar') {
+    const { v, h } = tabela_(), out = [];
+    for (let i = 1; i < v.length; i++) {
+      const r = v[i];
+      if (r[h.nome_completo] || r[h.telefone]) out.push({ b: Number(r[h.bloco]), nome: r[h.nome_completo], tel: String(r[h.telefone]),
+        ig: r[h.igreja] || '', em: r[h.reservado_em] ? Utilities.formatDate(new Date(r[h.reservado_em]), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm') : '' });
+    }
+    return json_({ ok: true, reservas: out });
+  }
+  if (d.acao === 'liberar') {
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(15000)) return json_({ ok: false, erro: 'Planilha ocupada. Tente de novo.' });
+    try {
+      const { sh, v, h } = tabela_();
+      let i = -1;
+      for (let k = 1; k < v.length; k++) if (Number(v[k][h.bloco]) === Number(d.bloco)) i = k;
+      if (i < 0) return json_({ ok: false, erro: 'Bloco não encontrado.' });
+      const scan = String(v[i][h.scan_url] || ''), id = (scan.match(/\/d\/([\w-]{20,})/) || [])[1];
+      let lixeira = 0;
+      if (id) { try { DriveApp.getFileById(id).setTrashed(true); lixeira++; } catch (e) {} }
+      const pid = PropertiesService.getScriptProperties().getProperty('PASTA_DIGITALIZACOES');
+      if (pid) {
+        try {
+          const nome = ('00' + Number(d.bloco)).slice(-3);
+          const imgs = DriveApp.getFolderById(pid).getFoldersByName('imagens');
+          if (imgs.hasNext()) { const sub = imgs.next().getFoldersByName(nome); while (sub.hasNext()) { sub.next().setTrashed(true); lixeira++; } }
+          const pdfs = DriveApp.getFolderById(pid).getFiles();
+          while (pdfs.hasNext()) { const f = pdfs.next(); if (f.getName().indexOf(nome + '-') === 0 && /\.pdf$/.test(f.getName())) { f.setTrashed(true); lixeira++; } }
+        } catch (e) {}
+      }
+      ['nome_publico', 'igreja', 'nome_completo', 'telefone', 'reservado_em', 'scan_url']
+        .forEach(c => sh.getRange(i + 1, h[c] + 1).setValue(''));
+      sh.getRange(i + 1, h.status + 1).setValue('livre');
+      return json_({ ok: true, bloco: Number(d.bloco), lixeira });
+    } finally { lock.releaseLock(); }
+  }
+  return json_({ ok: false, erro: 'Ação desconhecida.' });
 }

@@ -76,10 +76,19 @@
   .caps span{color:var(--suave)}
   .paginas{margin-top:14px;background:var(--papel);border:1px solid var(--linha);border-radius:6px;overflow:hidden;max-width:620px}
   .paginas iframe{display:block;width:100%;aspect-ratio:210/297;border:0;background:#fff}
+  .btn.perigo{background:#a23b2a}
+  .adm-box{margin-top:18px;padding:14px 16px;border:1px dashed #a23b2a;border-radius:6px;background:#fbf4f2}
+  .adm-box p{margin:4px 0 10px}
+  #adm-bar{position:sticky;top:0;z-index:5;background:#a23b2a;color:#fff;font-size:13px;padding:8px 24px;display:flex;gap:16px;align-items:center;justify-content:center}
+  #adm-bar button{font:inherit;color:#fff;background:transparent;border:1px solid #fff;border-radius:4px;padding:2px 10px;cursor:pointer}
+  #adm-form{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  #adm-form input{font:inherit;padding:7px 10px;border:1px solid var(--linha);border-radius:4px}
+  .adm-link{color:var(--suave);font-size:12px}
   .revelado #titulo-mosaico::after{content:" · concluído";color:var(--ouro)}
 </style>
 </head>
 <body>
+<div id="adm-bar" hidden>Modo curadoria · <span id="adm-n">0</span> reservas com dados · <button type="button" id="adm-sair">Sair</button></div>
 <main>
   <header>
     <div class="selo">Igreja Adventista do Brooklin</div>
@@ -151,6 +160,8 @@
   <footer>
     <p class="verso">“Escreve, pois, as coisas que viste, e as que são, e as que hão de acontecer depois destas.”</p>
     <p><a href="https://www.bible.com/pt/bible/1608/REV.1.19.ARA" target="_blank" rel="noopener" style="color:inherit">Apocalipse 1:19 (ARA)</a> · Mosaico 2027</p>
+    <p style="margin-top:24px"><a href="#" id="adm-link" class="adm-link">Área da curadoria</a></p>
+    <form id="adm-form" hidden><input id="adm-senha" type="password" placeholder="Senha da curadoria" autocomplete="current-password"><button class="btn sec" type="submit">Entrar</button><span id="adm-msg" class="rot"></span></form>
     <p style="margin-top:16px">Texto bíblico de referência: Almeida Revista e Atualizada (ARA), © 1993 Sociedade Bíblica do Brasil. Todos os direitos reservados.</p>
   </footer>
 </main>

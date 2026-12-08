@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaico 2027 — Trecho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--papel:#f7f3ea;--tinta:#1d1b18;--suave:#6b655b;--linha:#ddd5c4;--ouro:#9a7b3f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 24px 80px}
+  a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
+  .voltar{font-size:14px;text-decoration:none;color:var(--suave)}
+  .selo{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--ouro);margin-top:28px}
+  h1{font:600 clamp(32px,6vw,48px)/1.15 "Cormorant Garamond",serif;margin:8px 0 6px;font-variant-numeric:lining-nums}
+  .rot{font-size:13px;color:var(--suave)}
+  .caps{margin-top:10px;font-size:14px;line-height:1.9}
+  .visor{margin-top:28px;background:#fff;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
+  .visor iframe{display:block;width:100%;height:min(90vh,1200px);border:0}
+  .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{display:inline-block;font:500 14px Inter,sans-serif;padding:10px 18px;border-radius:4px;background:var(--tinta);color:var(--papel);text-decoration:none}
+  .btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+  .aviso{margin-top:28px;padding:20px;background:#fff;border:1px solid var(--linha);border-radius:8px}
+  footer{margin-top:48px;font-size:12px;color:var(--suave);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <a class="voltar" href="./">← Voltar ao mosaico</a>
+  <div class="selo">Mosaico 2027 · Igreja Adventista do Brooklin</div>
+  <h1 id="titulo">Carregando…</h1>
+  <div class="rot" id="info"></div>
+  <div class="caps" id="caps"></div>
+  <div id="conteudo"></div>
+  <footer>Texto bíblico de referência: Almeida Revista e Atualizada (ARA), © 1993 Sociedade Bíblica do Brasil.</footer>
+</main>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const n = parseInt(new URLSearchParams(location.search).get("b"), 10);
+  const API = (window.MOSAICO || {}).API_URL || "";
+  const blocos = await fetch("data/blocos.json").then(r => r.json());
+  const b = blocos[n - 1];
+  if (!b) { $("titulo").textContent = "Trecho não encontrado"; return; }
+  document.title = `Mosaico 2027 — ${b.i} a ${b.f}`;
+  $("titulo").textContent = `${b.i} a ${b.f}`;
+  $("info").textContent = `Bloco ${b.b} · ${b.v} · ${b.n} versículos`;
+  $("caps").innerHTML = "Texto na Almeida Revista e Atualizada (ARA): " +
+    (b.caps || []).map(([c, u]) => `<a href="${u}" target="_blank" rel="noopener">${c}</a>`).join(" · ");
+  let vivo = null;
+  if (API) { try { vivo = (await fetch(API).then(r => r.json())).blocos.find(x => x.b === n); } catch (e) {} }
+  const scan = vivo && vivo.scan, id = scan && (scan.match(/\/d\/([\w-]{20,})/) || [])[1];
+  if (id) {
+    $("conteudo").innerHTML = `<div class="visor"><iframe src="https://drive.google.com/file/d/${id}/preview" title="Páginas manuscritas do bloco ${b.b}" allow="autoplay"></iframe></div>
+      <div class="acoes"><a class="btn sec" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Abrir em tela cheia</a>
+      <a class="btn sec" href="./#bloco-${b.b}">Ver no mosaico</a></div>`;
+  } else {
+    const st = vivo ? vivo.s : "livre";
+    $("conteudo").innerHTML = `<div class="aviso">${st === "livre" ? "Este trecho ainda está livre." :
+      st === "concluido" ? "As páginas deste trecho ainda estão sendo publicadas." : "Este trecho ainda está sendo escrito."}
+      <div class="acoes"><a class="btn" href="./#bloco-${b.b}">Ir para o mosaico</a></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>

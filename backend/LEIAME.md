@@ -30,3 +30,12 @@ A página lê a planilha a cada visita, então a peça muda de cor assim que o s
 - O GET público devolve só bloco, status e link das digitalizações, sem nenhum nome.
 - Nome completo e WhatsApp ficam só na planilha, visíveis para quem tem acesso a ela.
 - A pasta do Drive com as digitalizações precisa estar compartilhada como "qualquer pessoa com o link pode ver".
+
+## Área da curadoria no site
+
+1. Em Propriedades do script, crie `SENHA_ADMIN` com uma senha só do organizador (diferente da senha dos membros).
+2. No rodapé do site, clique em **Área da curadoria** e entre com essa senha. Aparece a faixa vermelha "Modo curadoria".
+3. Ao abrir uma peça reservada, escrita ou concluída, você vê nome, WhatsApp e data da reserva, e o botão **Liberar este trecho** (pede confirmação com um segundo clique).
+4. Liberar volta o bloco para `livre`, apaga os dados da reserva e manda para a lixeira do Drive o PDF e as imagens do bloco, para a sincronização não concluí-lo de novo. Os arquivos ficam 30 dias na lixeira do Drive, caso precise recuperar.
+
+O modo curadoria vale só naquela aba do navegador e sai ao clicar em **Sair** ou fechar a aba.

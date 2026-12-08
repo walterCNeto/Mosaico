@@ -11,6 +11,8 @@
   const j = p => fetch(p, { cache: "no-store" }).then(r => r.json());
 
   let blocos = [], pecas = [], els = [], sel = null;
+  let ADM = null;  // { senha, reservas: {bloco: {...}} } quando a curadoria está logada
+  const post = d => fetch(API, { method: "POST", body: JSON.stringify(d) }).then(r => r.json());
   const rotulo = { livre: "livre", reservado: "reservado", escrito: "escrito", concluido: "concluído" };
 
   const estado = b => b.s === "a atribuir" || !b.s ? "livre" : CONCLUIDO.has(b.s) ? "concluido" : b.s;
@@ -73,11 +75,8 @@
     } else if (e === "livre") {
       corpo.innerHTML = API ? formulario() : `<p>Este trecho está livre. As reservas abrem no culto de lançamento.</p>`;
     } else if (e === "concluido") {
-      const id = (String(b.scan || "").match(/\/d\/([\w-]{20,})/) || String(b.scan || "").match(/[?&]id=([\w-]{20,})/) || [])[1];
       corpo.innerHTML = `<p>Trecho concluído. Esta peça já está no mosaico.</p>` +
-        (id ? `<div class="paginas"><iframe src="https://drive.google.com/file/d/${id}/preview" title="Páginas manuscritas do bloco ${b.b}" loading="lazy" allow="autoplay"></iframe></div>
-               <div class="acoes"><a class="btn sec" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Abrir em tela cheia</a></div>`
-            : b.scan ? `<div class="acoes"><a class="btn" href="${esc(b.scan)}" target="_blank" rel="noopener">Ver as páginas</a></div>` : "");
+        (b.scan ? `<div class="acoes"><a class="btn" href="bloco.html?b=${b.b}">Ver as páginas</a></div>` : "");
     } else {
       const txt = e === "escrito" ? "Trecho escrito, aguardando a curadoria."
         : b.recem ? "Pronto, o trecho é seu. Baixe as folhas, imprima e leve para a sessão de escrita." : "Este trecho já está reservado.";
@@ -85,6 +84,7 @@
         <p class="rot nota">Imprima em A4, 120 g, tamanho real (100%). Cada folha traz o trecho, o QR code e o número de sequência, que usamos para ordenar tudo na digitalização.</p>`;
     }
     corpo.insertAdjacentHTML("beforeend", base);
+    if (ADM && e !== "livre") painelAdmin(b, corpo);
     if (e === "livre" && API) ligarFormulario(b);
     const p = $("painel"); p.style.display = "block"; p.scrollIntoView({ behavior: "smooth", block: "nearest" });
     history.replaceState(null, "", "#bloco-" + b.b);
@@ -133,6 +133,55 @@
     });
   }
 
+  function painelAdmin(b, corpo) {
+    const r = ADM.reservas[b.b] || {};
+    const box = document.createElement("div"); box.className = "adm-box";
+    box.innerHTML = `<div class="rot">Curadoria</div>
+      <p>${r.nome ? `<b>${esc(r.nome)}</b> · ${esc(r.tel || "")}${r.ig ? " · " + esc(r.ig) : ""}${r.em ? `<br><span class="rot">reservado em ${esc(r.em)}</span>` : ""}` : "Sem dados de reserva na planilha."}</p>
+      <button class="btn perigo" type="button">Liberar este trecho</button> <span class="rot adm-msg"></span>`;
+    const btn = box.querySelector("button"), msg = box.querySelector(".adm-msg");
+    btn.onclick = async () => {
+      if (!btn.dataset.conf) { btn.dataset.conf = 1; btn.textContent = "Confirmar: apagar a reserva e as digitalizações"; msg.textContent = "Clique de novo para confirmar."; return; }
+      btn.disabled = true; msg.textContent = "Liberando…";
+      try {
+        const res = await post({ acao: "liberar", bloco: b.b, senha_admin: ADM.senha });
+        if (!res.ok) throw new Error(res.erro);
+        Object.assign(b, { s: "livre", scan: "" }); delete ADM.reservas[b.b]; b.recem = false;
+        pintar(); abrir(b.b - 1); $("dica").textContent = `Bloco ${b.b} liberado.`;
+      } catch (e) { msg.textContent = e.message; btn.disabled = false; }
+    };
+    corpo.appendChild(box);
+  }
+
+  async function entrarAdmin(senha) {
+    const r = await post({ acao: "entrar", senha_admin: senha });
+    if (!r.ok) throw new Error(r.erro);
+    ADM = { senha, reservas: Object.fromEntries(r.reservas.map(x => [x.b, x])) };
+    try { sessionStorage.setItem("mosaico_adm", senha); } catch (e) {}
+    $("adm-bar").hidden = false; $("adm-n").textContent = r.reservas.length;
+    $("adm-form").hidden = true; $("adm-link").hidden = true;
+    if (sel !== null) abrir(sel);
+  }
+
+  function sairAdmin() {
+    ADM = null; try { sessionStorage.removeItem("mosaico_adm"); } catch (e) {}
+    $("adm-bar").hidden = true; $("adm-link").hidden = false;
+    if (sel !== null) abrir(sel);
+  }
+
+  function ligarAdmin() {
+    if (!API) { $("adm-link").hidden = true; return; }
+    $("adm-link").onclick = ev => { ev.preventDefault(); $("adm-form").hidden = !$("adm-form").hidden; $("adm-senha").focus(); };
+    $("adm-form").onsubmit = async ev => {
+      ev.preventDefault(); $("adm-msg").textContent = "Entrando…";
+      try { await entrarAdmin($("adm-senha").value); $("adm-msg").textContent = ""; $("adm-senha").value = ""; }
+      catch (e) { $("adm-msg").textContent = e.message; }
+    };
+    $("adm-sair").onclick = sairAdmin;
+    let salva = null; try { salva = sessionStorage.getItem("mosaico_adm"); } catch (e) {}
+    if (salva) entrarAdmin(salva).catch(() => sairAdmin());
+  }
+
   function buscar() {
     const q = $("busca").value.trim(); if (!q) return;
     const n = parseInt(q, 10);
@@ -145,7 +194,7 @@
     .then(([bs, m, vivo]) => {
       blocos = bs;
       if (vivo && vivo.blocos) vivo.blocos.forEach(x => { const b = blocos[x.b - 1]; if (b) Object.assign(b, { s: x.s, scan: x.scan }); });
-      desenhar(m); pintar();
+      desenhar(m); pintar(); ligarAdmin();
       $("ir").onclick = buscar; $("busca").onkeydown = ev => { if (ev.key === "Enter") buscar(); };
       const h = location.hash.match(/bloco-(\d+)/); if (h && blocos[h[1] - 1]) abrir(h[1] - 1);
     });
