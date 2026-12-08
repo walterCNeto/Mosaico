@@ -13,8 +13,9 @@ from shapely.geometry import MultiPoint, Polygon, box
 from shapely.ops import unary_union, voronoi_diagram
 
 RAIZ = Path(__file__).resolve().parents[1]
-CLAROS = ["#ffffff", "#f4f7fd", "#e8eef9", "#dbe5f7", "#cddcf3", "#c0d2ef", "#b3c8ea", "#98b3e2"]
-DOURADOS = ["#e0b13a", "#f0c75e", "#d4a017", "#f2d27a"]
+# as mesmas cores do vitral que revela JESUS: azuis do logo e dourados
+AZUIS = ["#3a63ad", "#4a72b8", "#5b80c2", "#7396d0", "#98b3e2", "#b3c8ea", "#dbe5f7", "#ffffff"]
+DOURADOS = ["#c8891c", "#d4a017", "#e0b13a", "#e6a93a", "#f0c75e", "#f2d27a"]
 
 def main():
     ap = argparse.ArgumentParser()
@@ -22,6 +23,8 @@ def main():
     ap.add_argument("--espaco", type=float, default=0.15, help="espaço entre letras, em fração da altura")
     ap.add_argument("--peca", type=float, default=15, help="tamanho médio das peças, em pixels")
     ap.add_argument("--semente", type=int, default=7)
+    ap.add_argument("--dourado", type=float, default=.38, help="fração de peças douradas")
+    ap.add_argument("--vao_min", type=float, default=.12, help="vãos internos menores que esta fração da letra são preenchidos")
     ap.add_argument("--engrossar", type=int, default=11, help="quanto engrossar o traço das letras, em pixels")
     a = ap.parse_args()
     rnd = random.Random(a.semente)
@@ -47,8 +50,10 @@ def main():
     for i, c in enumerate(conts):
         if hier[0][i][3] != -1 or len(c) < 3: continue
         furos = []; k = hier[0][i][2]
-        while k != -1:
-            if len(conts[k]) >= 3: furos.append(conts[k].reshape(-1, 2))
+        area_letra = cv2.contourArea(c)
+        while k != -1:   # mantém o vão do O; vãos pequenos (como o do A) ficam preenchidos
+            if len(conts[k]) >= 3 and cv2.contourArea(conts[k]) > a.vao_min * area_letra:
+                furos.append(conts[k].reshape(-1, 2))
             k = hier[0][k][0]
         formas.append(Polygon(c.reshape(-1, 2), furos).buffer(0))
     letras = unary_union(formas)
@@ -72,7 +77,7 @@ def main():
            '<style>polygon{animation:entra .5s ease-out both}@keyframes entra{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}'
            '@media (prefers-reduced-motion:reduce){polygon{animation:none}}</style>']
     for p in sorted(pecas, key=lambda q: q.centroid.x):
-        cor = rnd.choice(DOURADOS) if rnd.random() < .07 else rnd.choice(CLAROS)
+        cor = rnd.choice(DOURADOS) if rnd.random() < a.dourado else rnd.choice(AZUIS)
         cx, cy = p.centroid.x, p.centroid.y
         atraso = cx / W * 1.2 + rnd.uniform(0, .5)
         pt = " ".join(f"{x:.1f},{y:.1f}" for x, y in p.exterior.coords[:-1])
