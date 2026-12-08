@@ -25,6 +25,32 @@ LIVROS = [
  ("TIA","Tiago"),("1PE","1 Pedro"),("2PE","2 Pedro"),("1JO","1 João"),("2JO","2 João"),
  ("3JO","3 João"),("JUD","Judas"),("APO","Apocalipse"),
 ]
+USFM = ["GEN","EXO","LEV","NUM","DEU","JOS","JDG","RUT","1SA","2SA","1KI","2KI","1CH","2CH","EZR","NEH","EST",
+        "JOB","PSA","PRO","ECC","SNG","ISA","JER","LAM","EZK","DAN","HOS","JOL","AMO","OBA","JON","MIC","NAM",
+        "HAB","ZEP","HAG","ZEC","MAL","MAT","MRK","LUK","JHN","ACT","ROM","1CO","2CO","GAL","EPH","PHP","COL",
+        "1TH","2TH","1TI","2TI","TIT","PHM","HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD","REV"]
+EDICAO = "Almeida Revista e Atualizada (ARA), 2ª edição, Sociedade Bíblica do Brasil, 1993"
+EDICAO_CURTA = "Almeida Revista e Atualizada (ARA)"
+
+def link_ara(livro, cap):
+    """Capítulo na ARA do YouVersion (bible.com, versão 1608, texto autorizado pela SBB)."""
+    return f"https://www.bible.com/pt/bible/1608/{USFM[livro-1]}.{cap}.ARA"
+
+def livro_de(ref):
+    nome = ref.rsplit(" ", 1)[0]
+    return next(i for i, (_, n) in enumerate(LIVROS, start=1) if n == nome)
+
+def capitulos(inicio, fim):
+    """Lista (livro, capítulo, nome) de todos os capítulos tocados por um bloco."""
+    li, lf = livro_de(inicio), livro_de(fim)
+    ci, cf = int(inicio.rsplit(" ", 1)[1].split(":")[0]), int(fim.rsplit(" ", 1)[1].split(":")[0])
+    out = []
+    for l in range(li, lf + 1):
+        a = ci if l == li else 1
+        b = cf if l == lf else pb.get_number_of_chapters([x for x in pb.Book if x.value <= 66][l-1])
+        out += [(l, c, LIVROS[l-1][1]) for c in range(a, b + 1)]
+    return out
+
 VOLUMES = [(1,5,"I Pentateuco"),(6,10,"II Históricos A"),(11,17,"III Históricos B"),
            (18,22,"IV Poéticos"),(23,27,"V Profetas maiores"),(28,39,"VI Profetas menores"),
            (40,44,"VII Evangelhos e Atos"),(45,66,"VIII Epístolas e Apocalipse")]

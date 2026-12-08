@@ -69,6 +69,11 @@
   footer{padding:48px 0 80px;text-align:center;color:var(--suave);font-size:13px}
   footer p{margin-left:auto;margin-right:auto}
   .verso{font:italic 500 22px/1.5 "Cormorant Garamond",serif;max-width:50ch;margin:0 auto 16px;color:var(--tinta)}
+  .versao{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-left:4px solid var(--ouro);border-radius:6px;padding:16px 18px;margin:20px 0 8px;max-width:720px}
+  .versao b{font-weight:500}
+  .versao a,.caps a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
+  .caps{margin-top:10px;font-size:14px;line-height:1.9}
+  .caps span{color:var(--suave)}
   .revelado #titulo-mosaico::after{content:" · concluído";color:var(--ouro)}
 </style>
 </head>
@@ -84,6 +89,10 @@
     <h2>O projeto</h2>
     <p>Cada membro da nossa comunidade copia à mão um trecho da Bíblia, de cerca de sessenta versículos. A Bíblia inteira é escrita ao mesmo tempo, de Gênesis a Apocalipse, e cada trecho é uma peça de um grande mosaico.</p>
     <p>Quando a curadoria recebe e digitaliza as páginas de um trecho, a peça dele ganha cor. No fim do ano, com todas as peças no lugar, o mosaico revela o que estava sendo formado.</p>
+    <div class="versao">
+      <div><b>Versão usada em todo o projeto: Almeida Revista e Atualizada (ARA)</b>, 2ª edição, Sociedade Bíblica do Brasil.
+      <div class="rot" style="margin-top:4px">Todos copiam desta mesma versão, para que o texto final seja uniforme. Cada trecho tem os links para os seus capítulos na ARA, e a versão completa pode ser lida em <a href="https://www.bible.com/pt/versions/1608-ara-almeida-revista-e-atualizada" target="_blank" rel="noopener">bible.com</a>.</div></div>
+    </div>
     <div class="contador">
       <div><div class="num" id="escritos">0</div><div class="rot">versículos concluídos</div></div>
       <div><div class="num" id="total">31.102</div><div class="rot">versículos na Bíblia</div></div>
@@ -138,9 +147,9 @@
   </section>
 
   <footer>
-    <!-- conferir o texto na edição escolhida (ARA) antes de publicar -->
     <p class="verso">“Escreve, pois, as coisas que viste.”</p>
-    <p>Apocalipse 1:19 · Mosaico 2027</p>
+    <p>Apocalipse 1:19 (ARA) · Mosaico 2027</p>
+    <p style="margin-top:16px">Texto bíblico de referência: Almeida Revista e Atualizada (ARA), © 1993 Sociedade Bíblica do Brasil. Todos os direitos reservados.</p>
   </footer>
 </main>
 <script src="config.js"></script>

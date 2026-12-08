@@ -1,4 +1,4 @@
-﻿// Mosaico 2027 — mapa interativo, reservas e revelação
+// Mosaico 2027 — mapa interativo, reservas e revelação
 (() => {
   const CFG = window.MOSAICO || {};
   const API = CFG.API_URL || "";
@@ -63,14 +63,15 @@
     $("p-rot").textContent = `Bloco ${b.b} · ${b.v}`;
     $("p-trecho").textContent = `${b.i} a ${b.f}`;
     $("p-info").textContent = `${b.n} versículos · código ${b.c}`;
+    const caps = (b.caps || []).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ");
     const corpo = $("p-corpo"); corpo.innerHTML = "";
+    const base = caps ? `<div class="caps"><span>Texto para copiar, na Almeida Revista e Atualizada (ARA):</span> ${caps}</div>` : "";
     const pdf = `<a class="btn" href="${b.pdf}" download="${b.pdf.split("/").pop()}">Baixar as folhas (PDF)</a>
       <a class="btn sec" href="https://github.com/walterCNeto/Mosaico/blob/main/planejamento/09-padrao-de-escrita.md" target="_blank" rel="noopener">Como escrever</a>`;
     if (e === "livre" && b.t === "reserva") {
       corpo.innerHTML = `<p>Este bloco está guardado para quem chegar à comunidade durante o ano. Se é o seu caso, fale com a curadoria.</p>`;
     } else if (e === "livre") {
       corpo.innerHTML = API ? formulario() : `<p>Este trecho está livre. As reservas abrem no culto de lançamento.</p>`;
-      if (API) ligarFormulario(b);
     } else if (e === "concluido") {
       corpo.innerHTML = `<p>Trecho concluído. Esta peça já está no mosaico.</p>` +
         (b.scan ? `<div class="acoes"><a class="btn" href="${esc(b.scan)}" target="_blank" rel="noopener">Ver as páginas</a></div>` : "");
@@ -80,6 +81,8 @@
       corpo.innerHTML = `<p>${txt}</p><div class="acoes">${pdf}</div>
         <p class="rot nota">Imprima em A4, 120 g, tamanho real (100%). Cada folha traz o trecho, o QR code e o número de sequência, que usamos para ordenar tudo na digitalização.</p>`;
     }
+    corpo.insertAdjacentHTML("beforeend", base);
+    if (e === "livre" && API) ligarFormulario(b);
     const p = $("painel"); p.style.display = "block"; p.scrollIntoView({ behavior: "smooth", block: "nearest" });
     history.replaceState(null, "", "#bloco-" + b.b);
   }

@@ -1,6 +1,6 @@
 # Mosaico 2027
 
-Uma Bíblia inteira escrita à mão pelos membros da comunidade da Igreja Adventista do Brooklin, com conclusão prevista para o Natal de 2027.
+Uma Bíblia inteira escrita à mão, na Almeida Revista e Atualizada (ARA), pelos membros da comunidade da Igreja Adventista do Brooklin, com conclusão prevista para o Natal de 2027.
 
 Cada membro recebe um trecho contínuo de cerca de 57 versículos, escreve em uma folha padronizada durante as sessões nas igrejas, e o conjunto vira uma coleção encadernada, um painel-mosaico e uma página pública com todo o registro da jornada.
 

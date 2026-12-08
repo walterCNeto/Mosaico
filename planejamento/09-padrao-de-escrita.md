@@ -13,14 +13,14 @@ Este é o manual que cada escritor recebe no envelope. A caligrafia de cada um �
 
 ## A folha
 
-- O cabeçalho já vem impresso com o trecho, o código do bloco, o volume, o número da folha e um QR code.
+- O cabeçalho já vem impresso com o trecho, o código do bloco, o volume, o número da folha, a versão (ARA) com o endereço do texto e um QR code.
 - São 29 linhas por folha, com entrelinha de 8 mm, e cabem cerca de dez versículos.
 - A margem esquerda é da costura. Nada é escrito à esquerda da linha vertical.
 - Um bloco de 56 versículos ocupa umas seis folhas, e o envelope traz uma folha a mais de folga.
 
 ## O texto
 
-1. **Edição única.** Copiar só da folha-guia impressa que vem no envelope, nunca de outra Bíblia ou do celular.
+1. **Edição única, a Almeida Revista e Atualizada (ARA), 2ª edição, SBB.** Copiar só da ARA, pela folha-guia impressa ou pelos links de cada trecho na página do Mosaico (bible.com, versão ARA). Nunca usar outra versão, nem a Revista e Corrigida (ARC) nem a Nova Almeida Atualizada (NAA), que têm textos diferentes.
 2. **Texto corrido.** Os versículos seguem um atrás do outro na mesma linha, sem pular linha entre eles. Poesia (Salmos, Provérbios, profetas) também vai corrida.
 3. **Número do versículo** pequeno, um pouco acima da linha, colado antes da primeira palavra, sem parênteses e sem ponto.
 4. **Início de capítulo** com uma linha em branco antes e o número do capítulo centralizado, em tamanho maior, numa linha própria. Nos Salmos, escrever "Salmo 23".

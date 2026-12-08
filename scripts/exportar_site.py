@@ -5,6 +5,7 @@ Rodar depois de atualizar dados/distribuicao.csv ou dados/plano-leitura.csv.
 """
 import csv, json
 from pathlib import Path
+from distribuir import capitulos, link_ara
 
 raiz = Path(__file__).resolve().parents[1]
 out = raiz / "docs" / "data"; out.mkdir(parents=True, exist_ok=True)
@@ -17,6 +18,7 @@ blocos = ler(raiz / "dados" / "distribuicao.csv")
 prontos = {"revisado", "digitalizado", "encadernado"}
 json.dump([{"b": int(r["bloco"]), "c": r["codigo"], "v": r["volume"], "i": r["inicio"], "f": r["fim"],
             "n": int(r["versiculos"]), "s": r["status"], "t": r["tipo"],
+            "caps": [[f"{n} {c}", link_ara(l, c)] for l, c, n in capitulos(r["inicio"], r["fim"])],
             "pdf": f'folhas/{int(r["bloco"]):03d}-{r["codigo"]}.pdf'} for r in blocos],
           open(out / "blocos.json", "w", encoding="utf-8"), ensure_ascii=False)
 escritos = sum(int(r["versiculos"]) for r in blocos if r["status"] in prontos | {"escrito"})

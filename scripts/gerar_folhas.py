@@ -16,10 +16,11 @@ from reportlab.pdfgen import canvas
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 from reportlab.graphics import renderPDF
+from distribuir import EDICAO_CURTA, capitulos, link_ara
 
 W, H = A4
 M_COSTURA, M_EXT = 25*mm, 15*mm          # margem esquerda (costura) e direita
-TOPO, BASE = 34*mm, 24*mm                # área do cabeçalho e do rodapé
+TOPO, BASE = 37*mm, 24*mm                # área do cabeçalho e do rodapé
 ENTRELINHA = 8*mm
 CINZA = Color(.72, .72, .72); CINZA_TXT = Color(.45, .45, .45)
 VERS_POR_PAGINA = 10                     # estimativa para dimensionar as folhas de cada bloco
@@ -39,11 +40,18 @@ def pagina(c, bloco=None, p=None, tot=None):
         c.setFont("Times-Bold", 15); c.drawString(M_COSTURA, H-21*mm, f"{bloco['inicio']}  a  {bloco['fim']}")
         c.setFont("Helvetica", 8.5); c.setFillColor(CINZA_TXT)
         c.drawString(M_COSTURA, H-27*mm, f"Bloco {bloco['bloco']}  ·  {bloco['codigo']}  ·  Vol. {bloco['volume']}  ·  folha {p} de {tot}")
+        caps = capitulos(bloco["inicio"], bloco["fim"]); l0, c0, _ = caps[0]
+        c.setFillColor(black); c.setFont("Helvetica-Bold", 7.5)
+        c.drawString(M_COSTURA, H-32*mm, f"Copiar da {EDICAO_CURTA}")
+        c.setFont("Helvetica", 7.5); c.setFillColor(CINZA_TXT)
+        x = M_COSTURA + c.stringWidth(f"Copiar da {EDICAO_CURTA}", "Helvetica-Bold", 7.5) + 3*mm
+        c.drawString(x, H-32*mm, "·  texto em " + link_ara(l0, c0).replace("https://www.", ""))
         qr(c, f"MOSAICO|{int(bloco['bloco']):03d}|{bloco['codigo']}|{p:02d}|{tot:02d}", W-M_EXT-20*mm, H-31*mm, 20*mm)
     else:
         c.setFont("Helvetica", 8.5); c.setFillColor(CINZA_TXT)
         c.drawString(M_COSTURA, H-21*mm, "Trecho  ______________________________  a  ______________________________")
         c.drawString(M_COSTURA, H-27*mm, "Bloco ______   Código ________________   Volume ______   Folha ____ de ____")
+        c.setFillColor(black); c.setFont("Helvetica-Bold", 7.5); c.drawString(M_COSTURA, H-32*mm, f"Copiar da {EDICAO_CURTA}")
         c.setStrokeColor(CINZA); c.rect(W-M_EXT-20*mm, H-31*mm, 20*mm, 20*mm)
     # pauta
     c.setStrokeColor(CINZA); c.setLineWidth(.35)

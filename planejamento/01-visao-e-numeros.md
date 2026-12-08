@@ -22,4 +22,4 @@ Com 400 membros a média sobe para cerca de 70,686 versículos por bloco, o que 
 
 ## Edição
 
-Uma única edição para todos, provavelmente a Almeida Revista e Atualizada (ARA). A contagem do script usa a versificação padrão protestante, que coincide com a Almeida em quase tudo. Antes de imprimir as folhas, conferir livro por livro os poucos pontos de divergência (títulos de Salmos, 3 João 14–15, Malaquias 4).
+Uma única edição para todos, a **Almeida Revista e Atualizada (ARA), 2ª edição, Sociedade Bíblica do Brasil (1993)**. Ela aparece no site, em cada folha do PDF e no padrão de escrita, e cada trecho tem links para os seus capítulos na ARA do bible.com (versão 1608, texto autorizado pela SBB). A contagem do script usa a versificação padrão protestante, que coincide com a Almeida em quase tudo. Antes de imprimir as folhas, conferir livro por livro os poucos pontos de divergência (títulos de Salmos, 3 João 14–15, Malaquias 4).
