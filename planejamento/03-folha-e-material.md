@@ -1,5 +1,7 @@
 # 3. Folha padrão e material
 
+O padrão completo para quem escreve está em `09-padrao-de-escrita.md`.
+
 ## Folha
 
 - **Cabeçalho** com a referência do bloco (ex. "Gênesis 1:1 a 2:25"), o código (`GEN-001-001`), o número da página dentro do volume e um QR code que leva à linha da planilha.

@@ -30,7 +30,7 @@ IDEIAS.md       backlog de ideias ainda não decididas
 ## Como gerar a distribuição
 
 ```bash
-pip install pythonbible
+pip install pythonbible reportlab qrcode
 python scripts/distribuir.py --membros 500 --reserva 0.10
 ```
 
@@ -41,6 +41,8 @@ Os outros scripts (rodar de dentro de `scripts/`):
 ```bash
 python plano_leitura.py      # plano de leitura semanal e pauta editorial base
 python exportar_site.py      # atualiza os dados da página depois de mexer nos CSVs
+python gerar_folhas.py --modelo   # folha padrão em branco (A4)
+python gerar_folhas.py --bloco 1  # folhas de um bloco com cabeçalho e QR
 ```
 
 Para atualizar o contador e o mapa da página, mude o `status` dos blocos em `dados/distribuicao.csv`, rode `exportar_site.py` e faça o push.

@@ -15,8 +15,8 @@ Escrever a Bíblia inteira à mão, com cada membro batizado das duas igrejas co
 | Blocos totais (com 10% de reserva) | 550 |
 | Média por bloco | 56,549 versículos |
 | Menor e maior bloco | 30 e 84 versículos |
-| Páginas manuscritas por pessoa | 7 a 9 |
-| Total de páginas | 3.500 a 4.500 |
+| Folhas manuscritas por pessoa | 5 a 7 (29 linhas, cerca de 10 versículos por folha) |
+| Total de folhas | cerca de 3.100 |
 
 Com 400 membros a média sobe para cerca de 70,686 versículos por bloco, o que ainda cabe em duas sessões.
 
